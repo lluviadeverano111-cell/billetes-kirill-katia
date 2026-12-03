@@ -1,0 +1,6 @@
+{
+  "name": "Aula Léxico — Испанская лексика",
+  "description": "Тренажёр испанской лексики по теме «Sistema de salud en España»: текст, карточки, упражнения и вопросы.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
