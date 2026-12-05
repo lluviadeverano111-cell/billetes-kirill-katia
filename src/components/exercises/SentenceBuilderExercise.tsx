@@ -4,6 +4,7 @@ import type { SentenceBuildItem } from '../../data/billetes';
 import { speakSpanish } from '../../utils/speech';
 
 interface SentenceBuilderExerciseProps {
+  sectionId?: string;
   items: SentenceBuildItem[];
 }
 
@@ -31,7 +32,10 @@ function deterministicShuffle(chunks: string[], seed: number): Token[] {
   return arr;
 }
 
-export function SentenceBuilderExercise({ items }: SentenceBuilderExerciseProps) {
+export function SentenceBuilderExercise({
+  sectionId = 'ex-sentences',
+  items,
+}: SentenceBuilderExerciseProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [placedIds, setPlacedIds] = useState<number[]>([]);
   const [checked, setChecked] = useState(false);
@@ -91,7 +95,7 @@ export function SentenceBuilderExercise({ items }: SentenceBuilderExerciseProps)
   };
 
   return (
-    <section id="ex-sentences" className="scroll-mt-24 space-y-4">
+    <section id={sectionId} className="scroll-mt-24 space-y-4">
       <div>
         <h2 className="font-serif text-2xl sm:text-[26px] font-semibold text-slate-900">
           Упражнение 2. Составление предложений

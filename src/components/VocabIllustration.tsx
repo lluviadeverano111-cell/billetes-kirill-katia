@@ -7,7 +7,13 @@ export type IllustrationId =
   | 'medico-cabecera'
   | 'hospital-urgencias'
   | 'medicinas-descuento'
-  | 'listas-espera';
+  | 'listas-espera'
+  | 'fiestas-altar'
+  | 'fiestas-espana'
+  | 'espanol-mapa'
+  | 'espanol-vocab'
+  | 'ritmos-caribe'
+  | 'ritmos-baile';
 
 interface VocabIllustrationProps {
   id: IllustrationId;
@@ -33,6 +39,12 @@ export function VocabIllustration({ id, alt, className = 'w-full h-full' }: Voca
       {id === 'hospital-urgencias' && <HospitalUrgenciasScene />}
       {id === 'medicinas-descuento' && <MedicinasDescuentoScene />}
       {id === 'listas-espera' && <ListasEsperaScene />}
+      {id === 'fiestas-altar' && <FiestasAltarScene />}
+      {id === 'fiestas-espana' && <FiestasEspanaScene />}
+      {id === 'espanol-mapa' && <EspanolMapaScene />}
+      {id === 'espanol-vocab' && <EspanolVocabScene />}
+      {id === 'ritmos-caribe' && <RitmosCaribeScene />}
+      {id === 'ritmos-baile' && <RitmosBaileScene />}
     </svg>
   );
 }
@@ -652,3 +664,307 @@ function ListasEsperaScene() {
     </>
   );
 }
+
+/* 10. Fiestas Altar — Día de Muertos marigolds, papel picado, candles & framed photo */
+function FiestasAltarScene() {
+  return (
+    <>
+      <rect width="400" height="300" fill="#FFF7ED" />
+      <circle cx="200" cy="148" r="106" fill="#FFEDD5" />
+
+      {/* Festive papel picado banner along top */}
+      <path d="M 0 36 Q 200 66 400 36" fill="none" stroke="#9A3412" strokeWidth="2.5" />
+      {[
+        { x: 24, y: 40, color: '#EC4899' },
+        { x: 96, y: 49, color: '#0EA5E9' },
+        { x: 168, y: 53, color: '#F59E0B' },
+        { x: 240, y: 49, color: '#10B981' },
+        { x: 312, y: 40, color: '#8B5CF6' },
+      ].map((flag) => (
+        <g key={flag.x} transform={`translate(${flag.x}, ${flag.y})`}>
+          <path d="M 0 0 L 58 0 L 58 34 L 44 26 L 29 36 L 14 26 L 0 34 Z" fill={flag.color} />
+          <circle cx="29" cy="14" r="5" fill="#FFFFFF" opacity="0.85" />
+        </g>
+      ))}
+
+      {/* Two-tier colorful altar */}
+      <rect x="64" y="216" width="272" height="58" rx="8" fill="#7C3AED" />
+      <rect x="64" y="216" width="272" height="14" rx="4" fill="#F59E0B" />
+      <rect x="112" y="168" width="176" height="48" rx="6" fill="#0D9488" />
+      <rect x="112" y="168" width="176" height="10" rx="3" fill="#FBBF24" />
+
+      {/* Framed portrait of loved ones (personas queridas) */}
+      <g transform="translate(162, 92)">
+        <rect x="0" y="0" width="76" height="82" rx="10" fill="#F59E0B" />
+        <rect x="8" y="8" width="60" height="66" rx="6" fill="#FFFBEB" />
+        <circle cx="38" cy="31" r="12" fill="#FB923C" />
+        <path d="M 18 64 C 20 47 56 47 58 64 Z" fill="#0284C7" />
+      </g>
+
+      {/* Warm glowing candles */}
+      {[128, 256].map((cx) => (
+        <g key={cx} transform={`translate(${cx}, 128)`}>
+          <rect x="0" y="12" width="16" height="28" rx="3" fill="#FFFFFF" stroke="#FDE68A" strokeWidth="2" />
+          <path d="M 8 0 Q 14 8 8 14 Q 2 8 8 0 Z" fill="#F97316" />
+          <circle cx="8" cy="8" r="3" fill="#FEF08A" />
+        </g>
+      ))}
+
+      {/* Marigold flowers (flores de cempasúchil) */}
+      {[92, 134, 266, 308].map((fx) => (
+        <g key={fx} transform={`translate(${fx}, 206)`}>
+          <circle cx="0" cy="0" r="14" fill="#F97316" />
+          <circle cx="0" cy="0" r="9" fill="#FBBF24" />
+          <circle cx="0" cy="0" r="4" fill="#EA580C" />
+        </g>
+      ))}
+    </>
+  );
+}
+
+/* 11. Fiestas España & Perú — Archway, Tomatina tomatoes, Pamplona scarf & Inca Sun */
+function FiestasEspanaScene() {
+  return (
+    <>
+      <rect width="400" height="300" fill="#FEF3C7" />
+      {/* Golden Inca Sun (Inti Raymi) top right */}
+      <g transform="translate(318, 68)">
+        <circle cx="0" cy="0" r="38" fill="#FDE047" opacity="0.5" />
+        <circle cx="0" cy="0" r="24" fill="#F59E0B" />
+        <circle cx="0" cy="0" r="14" fill="#FDE047" />
+      </g>
+
+      {/* Sunlit Spanish street plaza & Andalusian arch */}
+      <rect x="0" y="226" width="400" height="74" fill="#FED7AA" />
+      <rect x="52" y="76" width="182" height="150" rx="12" fill="#FFFFFF" stroke="#FDBA74" strokeWidth="3" />
+      <path d="M 94 226 L 94 148 A 49 49 0 0 1 192 148 L 192 226 Z" fill="#0284C7" />
+      <path d="M 106 226 L 106 154 A 37 37 0 0 1 180 154 L 180 226 Z" fill="#38BDF8" />
+      {/* Roof tiles */}
+      <rect x="44" y="64" width="198" height="16" rx="5" fill="#EA580C" />
+
+      {/* Festive La Tomatina bright red tomatoes */}
+      {[
+        { x: 274, y: 194, r: 22 },
+        { x: 320, y: 210, r: 20 },
+        { x: 298, y: 156, r: 17 },
+      ].map((t) => (
+        <g key={`${t.x}-${t.y}`} transform={`translate(${t.x}, ${t.y})`}>
+          <circle cx="0" cy="0" r={t.r} fill="#EF4444" />
+          <circle cx={-t.r * 0.28} cy={-t.r * 0.25} r={t.r * 0.22} fill="#FCA5A5" opacity="0.7" />
+          <path d="M -6 -16 Q 0 -24 6 -16 L 0 -11 Z" fill="#16A34A" />
+        </g>
+      ))}
+
+      {/* Pamplona red pañuelo accent bottom-left */}
+      <polygon points="30,226 112,226 71,274" fill="#DC2626" />
+      <polygon points="48,226 94,226 71,254" fill="#EF4444" />
+    </>
+  );
+}
+
+/* 12. Español de España y América Latina — Atlantic bridge + speech bubbles */
+function EspanolMapaScene() {
+  return (
+    <>
+      <rect width="400" height="300" fill="#E0F2FE" />
+      <circle cx="200" cy="150" r="118" fill="#BAE6FD" opacity="0.55" />
+
+      {/* Left: Stylized Latin America silhouette */}
+      <path
+        d="M 54 68 L 116 74 L 136 122 L 154 156 L 122 252 L 96 254 L 84 188 L 62 146 L 44 106 Z"
+        fill="#14B8A6"
+        stroke="#FFFFFF"
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
+      {/* Right: Stylized Spain silhouette */}
+      <polygon
+        points="268,94 348,88 356,144 330,176 276,174 260,136"
+        fill="#F59E0B"
+        stroke="#FFFFFF"
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
+
+      {/* Connecting curved dashed arc across the Atlantic */}
+      <path
+        d="M 140 132 Q 204 82 266 124"
+        fill="none"
+        stroke="#2563EB"
+        strokeWidth="4"
+        strokeDasharray="8 7"
+        strokeLinecap="round"
+      />
+      <path
+        d="M 146 184 Q 208 224 274 176"
+        fill="none"
+        stroke="#0D9488"
+        strokeWidth="4"
+        strokeDasharray="8 7"
+        strokeLinecap="round"
+      />
+
+      {/* Speech bubble 1: América Latina (ustedes / vos) */}
+      <g transform="translate(116, 48)">
+        <rect x="0" y="0" width="114" height="44" rx="14" fill="#FFFFFF" stroke="#0D9488" strokeWidth="3" />
+        <text
+          x="57"
+          y="27"
+          textAnchor="middle"
+          fontSize="14"
+          fontWeight="700"
+          fill="#0F766E"
+          fontFamily="sans-serif"
+        >
+          ustedes · vos
+        </text>
+      </g>
+
+      {/* Speech bubble 2: España (vosotros) */}
+      <g transform="translate(216, 204)">
+        <rect x="0" y="0" width="110" height="44" rx="14" fill="#FFFFFF" stroke="#EA580C" strokeWidth="3" />
+        <text
+          x="55"
+          y="27"
+          textAnchor="middle"
+          fontSize="14"
+          fontWeight="700"
+          fill="#C2410C"
+          fontFamily="sans-serif"
+        >
+          vosotros
+        </text>
+      </g>
+    </>
+  );
+}
+
+/* 13. Español Vocabulario — ordenador/computadora, coche/carro, zumo/jugo */
+function EspanolVocabScene() {
+  return (
+    <>
+      <rect width="400" height="300" fill="#EFF6FF" />
+
+      {/* 3 clean icon tiles showing vocabulary variants */}
+      {/* Tile 1: Laptop (ordenador / computadora) */}
+      <g transform="translate(30, 56)">
+        <rect x="0" y="0" width="106" height="186" rx="16" fill="#FFFFFF" stroke="#93C5FD" strokeWidth="3" />
+        <rect x="18" y="34" width="70" height="46" rx="6" fill="#2563EB" />
+        <rect x="24" y="40" width="58" height="34" rx="3" fill="#BAE6FD" />
+        <rect x="10" y="84" width="86" height="8" rx="4" fill="#1E3A8A" />
+        <rect x="18" y="114" width="70" height="22" rx="6" fill="#FEF3C7" />
+        <text x="53" y="129" textAnchor="middle" fontSize="11" fontWeight="700" fill="#B45309" fontFamily="sans-serif">
+          ordenador
+        </text>
+        <rect x="12" y="144" width="82" height="22" rx="6" fill="#CCFBF1" />
+        <text x="53" y="159" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0F766E" fontFamily="sans-serif">
+          computadora
+        </text>
+      </g>
+
+      {/* Tile 2: Car (coche / carro) */}
+      <g transform="translate(148, 56)">
+        <rect x="0" y="0" width="106" height="186" rx="16" fill="#FFFFFF" stroke="#5EEAD4" strokeWidth="3" />
+        <path d="M 22 68 L 32 46 L 74 46 L 84 68 Z" fill="#0EA5E9" />
+        <rect x="16" y="64" width="74" height="22" rx="7" fill="#0284C7" />
+        <circle cx="32" cy="88" r="9" fill="#1E293B" />
+        <circle cx="74" cy="88" r="9" fill="#1E293B" />
+        <rect x="20" y="114" width="66" height="22" rx="6" fill="#FEF3C7" />
+        <text x="53" y="129" textAnchor="middle" fontSize="12" fontWeight="700" fill="#B45309" fontFamily="sans-serif">
+          coche
+        </text>
+        <rect x="20" y="144" width="66" height="22" rx="6" fill="#CCFBF1" />
+        <text x="53" y="159" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0F766E" fontFamily="sans-serif">
+          carro
+        </text>
+      </g>
+
+      {/* Tile 3: Orange juice (zumo / jugo) */}
+      <g transform="translate(266, 56)">
+        <rect x="0" y="0" width="106" height="186" rx="16" fill="#FFFFFF" stroke="#FDBA74" strokeWidth="3" />
+        <polygon points="34,36 72,36 66,92 40,92" fill="#FEF3C7" stroke="#F59E0B" strokeWidth="3" />
+        <polygon points="38,52 68,52 64,89 42,89" fill="#F97316" />
+        <line x1="60" y1="22" x2="54" y2="52" stroke="#10B981" strokeWidth="4" strokeLinecap="round" />
+        <rect x="20" y="114" width="66" height="22" rx="6" fill="#FEF3C7" />
+        <text x="53" y="129" textAnchor="middle" fontSize="12" fontWeight="700" fill="#B45309" fontFamily="sans-serif">
+          zumo
+        </text>
+        <rect x="20" y="144" width="66" height="22" rx="6" fill="#CCFBF1" />
+        <text x="53" y="159" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0F766E" fontFamily="sans-serif">
+          jugo
+        </text>
+      </g>
+    </>
+  );
+}
+
+/* 14. Ritmos Caribe — Vinyl record, maracas, bright musical notes */
+function RitmosCaribeScene() {
+  return (
+    <>
+      <rect width="400" height="300" fill="#F0FDFA" />
+      <circle cx="316" cy="76" r="72" fill="#FEF08A" opacity="0.65" />
+      <circle cx="82" cy="236" r="76" fill="#CCFBF1" />
+
+      {/* Stylized vinyl record */}
+      <g transform="translate(154, 154)">
+        <circle cx="0" cy="0" r="92" fill="#1E293B" />
+        <circle cx="0" cy="0" r="74" fill="none" stroke="#334155" strokeWidth="3" />
+        <circle cx="0" cy="0" r="56" fill="none" stroke="#334155" strokeWidth="3" />
+        <circle cx="0" cy="0" r="36" fill="#F97316" />
+        <circle cx="0" cy="0" r="24" fill="#FBBF24" />
+        <circle cx="0" cy="0" r="8" fill="#FFFFFF" />
+      </g>
+
+      {/* Festive Caribbean maracas */}
+      <g transform="translate(278, 128) rotate(20)">
+        <ellipse cx="22" cy="28" rx="22" ry="28" fill="#14B8A6" />
+        <rect x="2" y="22" width="40" height="8" fill="#FDE047" />
+        <rect x="17" y="54" width="10" height="54" rx="5" fill="#92400E" />
+      </g>
+
+      {/* Musical notes */}
+      <g fill="#2563EB">
+        <circle cx="294" cy="82" r="10" />
+        <rect x="301" y="38" width="6" height="44" rx="3" />
+        <circle cx="334" cy="72" r="10" />
+        <rect x="341" y="28" width="6" height="44" rx="3" />
+        <polygon points="301,38 347,28 347,38 301,48" />
+      </g>
+    </>
+  );
+}
+
+/* 15. Ritmos Baile — Andalusian Spanish guitar & coral flamenco fan */
+function RitmosBaileScene() {
+  return (
+    <>
+      <rect width="400" height="300" fill="#FFF1F2" />
+      <circle cx="122" cy="148" r="96" fill="#FFE4E6" />
+      <circle cx="310" cy="212" r="74" fill="#FEF3C7" />
+
+      {/* Acoustic Spanish Guitar */}
+      <g transform="translate(116, 162) rotate(-24)">
+        <rect x="-8" y="-128" width="16" height="106" rx="4" fill="#78350F" />
+        <rect x="-12" y="-144" width="24" height="22" rx="4" fill="#451A03" />
+        <circle cx="0" cy="-16" r="34" fill="#F59E0B" />
+        <circle cx="0" cy="36" r="46" fill="#EA580C" />
+        <circle cx="0" cy="-6" r="15" fill="#451A03" stroke="#FEF08A" strokeWidth="4" />
+        <rect x="-16" y="34" width="32" height="8" rx="3" fill="#451A03" />
+      </g>
+
+      {/* Flamenco coral-red fan (abanico) */}
+      <g transform="translate(274, 202)">
+        <path d="M 0 0 L -74 -58 A 94 94 0 0 1 74 -58 Z" fill="#EF4444" />
+        <path d="M 0 0 L -56 -44 A 72 72 0 0 1 56 -44 Z" fill="#F97316" />
+        <path d="M 0 0 L -34 -26 A 44 44 0 0 1 34 -26 Z" fill="#FDE047" />
+        <circle cx="0" cy="0" r="8" fill="#7C2D12" />
+      </g>
+
+      {/* Energetic rhythm waves */}
+      <path d="M 232 68 Q 254 50 276 68 Q 298 86 320 68" fill="none" stroke="#EC4899" strokeWidth="5" strokeLinecap="round" />
+      <path d="M 244 92 Q 266 74 288 92 Q 310 110 332 92" fill="none" stroke="#F59E0B" strokeWidth="4" strokeLinecap="round" />
+    </>
+  );
+}
+

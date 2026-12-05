@@ -13,10 +13,14 @@ import { SPANISH_ACCENTS, type FillBlankItem } from '../../data/billetes';
 import { normalizeSpanish, speakSpanish } from '../../utils/speech';
 
 interface FillBlankExerciseProps {
+  sectionId?: string;
   items: FillBlankItem[];
 }
 
-export function FillBlankExercise({ items }: FillBlankExerciseProps) {
+export function FillBlankExercise({
+  sectionId = 'ex-blanks',
+  items,
+}: FillBlankExerciseProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [mode, setMode] = useState<'bank' | 'type'>('bank');
   const [inputValue, setInputValue] = useState('');
@@ -65,7 +69,7 @@ export function FillBlankExercise({ items }: FillBlankExerciseProps) {
   };
 
   return (
-    <section id="ex-blanks" className="scroll-mt-24 space-y-4">
+    <section id={sectionId} className="scroll-mt-24 space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="font-serif text-2xl sm:text-[26px] font-semibold text-slate-900">

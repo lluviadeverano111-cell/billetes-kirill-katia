@@ -4,6 +4,7 @@ import type { MatchingPair, MatchingRound } from '../../data/billetes';
 import { speakSpanish } from '../../utils/speech';
 
 interface MatchingExerciseProps {
+  sectionId?: string;
   rounds: MatchingRound[];
 }
 
@@ -17,10 +18,19 @@ function shuffleWithSeed<T>(items: T[], seed: number): T[] {
     arr[i] = arr[j];
     arr[j] = tmp;
   }
+  const sameOrder = arr.length > 1 && arr.every((el, idx) => el === items[idx]);
+  if (sameOrder) {
+    const first = arr[0];
+    arr[0] = arr[arr.length - 1];
+    arr[arr.length - 1] = first;
+  }
   return arr;
 }
 
-export function MatchingExercise({ rounds }: MatchingExerciseProps) {
+export function MatchingExercise({
+  sectionId = 'ex-matching',
+  rounds,
+}: MatchingExerciseProps) {
   const [pageIdx, setPageIdx] = useState(0);
   const [selectedLeft, setSelectedLeft] = useState<string | null>(null);
   const [selectedRight, setSelectedRight] = useState<string | null>(null);
@@ -29,10 +39,7 @@ export function MatchingExercise({ rounds }: MatchingExerciseProps) {
 
   const page = rounds[pageIdx] ?? rounds[0];
 
-  const leftItems = useMemo(
-    () => (page ? shuffleWithSeed(page.pairs, pageIdx * 13 + 3) : []),
-    [page, pageIdx]
-  );
+  const leftItems = page?.pairs ?? [];
   const rightItems = useMemo(
     () => (page ? shuffleWithSeed(page.pairs, pageIdx * 29 + 11) : []),
     [page, pageIdx]
@@ -96,7 +103,7 @@ export function MatchingExercise({ rounds }: MatchingExerciseProps) {
   const allMatched = matchedIds.size === page.pairs.length;
 
   return (
-    <section id="ex-matching" className="scroll-mt-24 space-y-4">
+    <section id={sectionId} className="scroll-mt-24 space-y-4">
       <div>
         <h2 className="font-serif text-2xl sm:text-[26px] font-semibold text-slate-900">
           Упражнение 3. Соединение слов

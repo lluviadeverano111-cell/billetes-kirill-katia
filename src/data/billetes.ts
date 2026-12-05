@@ -51,20 +51,16 @@ export interface MatchingRound {
   pairs: MatchingPair[];
 }
 
-export interface SortingItem {
+export interface SentenceHalfPair {
   id: string;
-  text: string;
+  start: string;
+  end: string;
   translation: string;
-  bucket: 'A' | 'B';
 }
 
-export interface SortingRound {
+export interface SentenceHalvesRound {
   id: string;
-  title: string;
-  instruction: string;
-  bucketA: { label: string; subtitle: string; illustration?: IllustrationId };
-  bucketB: { label: string; subtitle: string; illustration?: IllustrationId };
-  items: SortingItem[];
+  pairs: SentenceHalfPair[];
 }
 
 export interface MultipleChoiceQuestion {
@@ -88,21 +84,16 @@ export interface TrueFalseQuestion {
   explanationRu: string;
 }
 
-export interface OpenRecallQuestion {
-  id: string;
-  type: 'open';
-  questionEs: string;
-  questionRu: string;
-  modelAnswerEs: string;
-  modelAnswerRu: string;
-  requiredKeywords: Array<{ label: string; variants: string[] }>;
-  sourceQuote: string;
-}
-
 export type ComprehensionQuestion =
   | MultipleChoiceQuestion
-  | TrueFalseQuestion
-  | OpenRecallQuestion;
+  | TrueFalseQuestion;
+
+export interface VisualShowcaseItem {
+  vocabId: string;
+  es: string;
+  ru: string;
+  illustration: IllustrationId;
+}
 
 export interface BilleteData {
   id: string;
@@ -111,22 +102,18 @@ export interface BilleteData {
   titleEs: string;
   subtitleRu: string;
   heroIllustration?: IllustrationId;
+  visualShowcase?: VisualShowcaseItem[];
   paragraphs: TextParagraph[];
   vocabulary: VocabItem[];
   fillBlanks: FillBlankItem[];
   sentenceBuilders: SentenceBuildItem[];
   matchingRounds: MatchingRound[];
-  sortingRounds: SortingRound[];
+  sentenceHalvesRounds: SentenceHalvesRound[];
   questions: ComprehensionQuestion[];
   isCustom?: boolean;
 }
 
-export const VISUAL_VOCAB_SHOWCASE: Array<{
-  vocabId: string;
-  es: string;
-  ru: string;
-  illustration: IllustrationId;
-}> = [
+export const VISUAL_VOCAB_SHOWCASE: VisualShowcaseItem[] = [
   {
     vocabId: 'b1-tarjeta',
     es: 'la tarjeta sanitaria',
@@ -169,6 +156,7 @@ export const BILLETE_1: BilleteData = {
   subtitleRu:
     'Государственная и частная медицина, права пациентов, центр здоровья, общий врач, медицинская карта, направление и проблемы системы',
   heroIllustration: 'centro-salud',
+  visualShowcase: VISUAL_VOCAB_SHOWCASE,
   paragraphs: [
     {
       id: 1,
@@ -516,16 +504,44 @@ export const BILLETE_1: BilleteData = {
   fillBlanks: [
     {
       id: 'b1-fb-1',
+      before: 'En España hay un ',
+      after: '.',
+      answer: 'sistema de salud público',
+      acceptedAnswers: ['sistema de salud publico'],
+      translation: 'В Испании есть государственная система здравоохранения.',
+      hint: 'государственная система здравоохранения',
+      options: ['sistema de salud público', 'centro de salud', 'documento de paciente', 'seguro privado'],
+    },
+    {
+      id: 'b1-fb-2',
+      before: 'Se llama ',
+      after: '.',
+      answer: 'Sistema Nacional de Salud',
+      translation: 'Она называется Национальная система здравоохранения.',
+      hint: 'Национальная система здравоохранения',
+      options: ['Sistema Nacional de Salud', 'Atención Primaria', 'Tarjeta Sanitaria', 'Sanidad Privada'],
+    },
+    {
+      id: 'b1-fb-3',
       before: 'Cada ',
       after: ' lo organiza en su región.',
       answer: 'comunidad autónoma',
       acceptedAnswers: ['comunidad autonoma'],
       translation: 'Каждое автономное сообщество организует её в своём регионе.',
-      hint: 'автономное сообщество (2 слова)',
+      hint: 'автономное сообщество',
       options: ['comunidad autónoma', 'atención primaria', 'tarjeta sanitaria', 'lista de espera'],
     },
     {
-      id: 'b1-fb-2',
+      id: 'b1-fb-4',
+      before: 'La sanidad pública es ',
+      after: ' o casi gratis.',
+      answer: 'gratis',
+      translation: 'Государственная медицина бесплатная или почти бесплатная.',
+      hint: 'бесплатная',
+      options: ['gratis', 'privada', 'larga', 'grave'],
+    },
+    {
+      id: 'b1-fb-5',
       before: 'El Estado la paga con los ',
       after: '.',
       answer: 'impuestos',
@@ -534,7 +550,16 @@ export const BILLETE_1: BilleteData = {
       options: ['impuestos', 'extranjeros', 'hospitales', 'descuentos'],
     },
     {
-      id: 'b1-fb-3',
+      id: 'b1-fb-6',
+      before: 'La sanidad privada es de ',
+      after: '.',
+      answer: 'empresas',
+      translation: 'Частная медицина принадлежит компаниям.',
+      hint: 'компании',
+      options: ['empresas', 'urgencias', 'consultas', 'regiones'],
+    },
+    {
+      id: 'b1-fb-7',
       before: 'Allí la gente paga un ',
       after: ' o paga cada visita.',
       answer: 'seguro',
@@ -543,7 +568,7 @@ export const BILLETE_1: BilleteData = {
       options: ['seguro', 'derecho', 'estado', 'documento'],
     },
     {
-      id: 'b1-fb-4',
+      id: 'b1-fb-8',
       before: 'Las personas que viven en España tienen ',
       after: ' a la sanidad pública.',
       answer: 'derecho',
@@ -552,7 +577,7 @@ export const BILLETE_1: BilleteData = {
       options: ['derecho', 'ayuda', 'seguro', 'descuento'],
     },
     {
-      id: 'b1-fb-5',
+      id: 'b1-fb-9',
       before: 'Los extranjeros también reciben ayuda en ',
       after: '.',
       answer: 'urgencias',
@@ -561,7 +586,7 @@ export const BILLETE_1: BilleteData = {
       options: ['urgencias', 'empresas', 'consultas', 'regiones'],
     },
     {
-      id: 'b1-fb-6',
+      id: 'b1-fb-10',
       before: 'La sanidad pública ofrece consultas, operaciones, urgencias y medicinas con ',
       after: '.',
       answer: 'descuento',
@@ -570,26 +595,35 @@ export const BILLETE_1: BilleteData = {
       options: ['descuento', 'seguro', 'derivación', 'espera'],
     },
     {
-      id: 'b1-fb-7',
-      before: 'Primero vas al centro de salud. Allí trabaja tu ',
-      after: '.',
-      answer: 'médico de cabecera',
-      acceptedAnswers: ['medico de cabecera'],
+      id: 'b1-fb-11',
+      before: 'Primero vas al ',
+      after: '. Allí trabaja tu médico de cabecera.',
+      answer: 'centro de salud',
       translation: 'Сначала ты идёшь в поликлинику. Там работает твой общий врач.',
-      hint: 'общий врач (3 слова)',
-      options: ['médico de cabecera', 'sistema de salud', 'documento de paciente', 'caso grave'],
+      hint: 'поликлиника / центр здоровья',
+      options: ['centro de salud', 'hospital', 'especialista', 'seguro'],
     },
     {
-      id: 'b1-fb-8',
+      id: 'b1-fb-12',
+      before: 'Esto es la ',
+      after: '.',
+      answer: 'atención primaria',
+      acceptedAnswers: ['atencion primaria'],
+      translation: 'Это первичная медицинская помощь.',
+      hint: 'первичная медицинская помощь',
+      options: ['atención primaria', 'tarjeta sanitaria', 'sanidad privada', 'lista de espera'],
+    },
+    {
+      id: 'b1-fb-13',
       before: 'Para ir al médico usas la ',
       after: '. Es tu documento de paciente.',
       answer: 'tarjeta sanitaria',
       translation: 'Чтобы пойти к врачу, ты используешь медицинскую карту. Это твой документ пациента.',
-      hint: 'медицинская карта (2 слова)',
+      hint: 'медицинская карта',
       options: ['tarjeta sanitaria', 'sanidad privada', 'atención primaria', 'comunidad autónoma'],
     },
     {
-      id: 'b1-fb-9',
+      id: 'b1-fb-14',
       before: 'Para ver a un especialista, tu médico de cabecera te da una ',
       after: '.',
       answer: 'derivación',
@@ -599,94 +633,127 @@ export const BILLETE_1: BilleteData = {
       options: ['derivación', 'operación', 'visita', 'consulta'],
     },
     {
-      id: 'b1-fb-10',
+      id: 'b1-fb-15',
+      before: 'El hospital atiende los ',
+      after: ', las operaciones y las urgencias.',
+      answer: 'casos graves',
+      translation: 'Больница занимается тяжёлыми случаями, операциями и скорой помощью.',
+      hint: 'тяжёлые случаи',
+      options: ['casos graves', 'pocos médicos', 'impuestos', 'centros de salud'],
+    },
+    {
+      id: 'b1-fb-16',
       before: 'Hay problemas: las ',
       after: ' son largas, hay pocos médicos y hay mucha gente.',
       answer: 'listas de espera',
       translation: 'Есть проблемы: очереди ожидания длинные, врачей мало и много людей.',
-      hint: 'листы ожидания / очереди (3 слова)',
+      hint: 'листы ожидания / очереди',
       options: ['listas de espera', 'casos graves', 'medicinas con descuento', 'atenciones primarias'],
     },
   ],
   sentenceBuilders: [
     {
       id: 'b1-sb-1',
+      target: 'En España hay un sistema de salud público.',
+      chunks: ['En', 'España', 'hay', 'un', 'sistema', 'de', 'salud', 'público.'],
+      translation: 'В Испании есть государственная система здравоохранения.',
+    },
+    {
+      id: 'b1-sb-2',
       target: 'Se llama Sistema Nacional de Salud.',
       chunks: ['Se', 'llama', 'Sistema', 'Nacional', 'de', 'Salud.'],
       translation: 'Она называется Национальная система здравоохранения.',
     },
     {
-      id: 'b1-sb-2',
+      id: 'b1-sb-3',
+      target: 'Cada comunidad autónoma lo organiza en su región.',
+      chunks: ['Cada', 'comunidad', 'autónoma', 'lo', 'organiza', 'en', 'su', 'región.'],
+      translation: 'Каждое автономное сообщество организует её в своём регионе.',
+    },
+    {
+      id: 'b1-sb-4',
       target: 'La sanidad pública es gratis o casi gratis.',
       chunks: ['La', 'sanidad', 'pública', 'es', 'gratis', 'o', 'casi', 'gratis.'],
       translation: 'Государственная медицина бесплатная или почти бесплатная.',
     },
     {
-      id: 'b1-sb-3',
+      id: 'b1-sb-5',
+      target: 'El Estado la paga con los impuestos.',
+      chunks: ['El', 'Estado', 'la', 'paga', 'con', 'los', 'impuestos.'],
+      translation: 'Государство оплачивает её за счёт налогов.',
+    },
+    {
+      id: 'b1-sb-6',
       target: 'Los extranjeros también reciben ayuda en urgencias.',
       chunks: ['Los', 'extranjeros', 'también', 'reciben', 'ayuda', 'en', 'urgencias.'],
       translation: 'Иностранцы также получают помощь в скорой помощи.',
     },
     {
-      id: 'b1-sb-4',
+      id: 'b1-sb-7',
       target: 'Primero vas al centro de salud.',
       chunks: ['Primero', 'vas', 'al', 'centro', 'de', 'salud.'],
       translation: 'Сначала ты идёшь в поликлинику.',
     },
     {
-      id: 'b1-sb-5',
+      id: 'b1-sb-8',
       target: 'Esto es la atención primaria.',
       chunks: ['Esto', 'es', 'la', 'atención', 'primaria.'],
       translation: 'Это первичная медицинская помощь.',
     },
     {
-      id: 'b1-sb-6',
+      id: 'b1-sb-9',
       target: 'Para ir al médico usas la tarjeta sanitaria.',
       chunks: ['Para', 'ir', 'al', 'médico', 'usas', 'la', 'tarjeta', 'sanitaria.'],
       translation: 'Чтобы пойти к врачу, ты используешь медицинскую карту.',
     },
     {
-      id: 'b1-sb-7',
+      id: 'b1-sb-10',
       target: 'Para ver a un especialista, tu médico de cabecera te da una derivación.',
       chunks: ['Para', 'ver', 'a', 'un', 'especialista,', 'tu', 'médico', 'de', 'cabecera', 'te', 'da', 'una', 'derivación.'],
       translation: 'Чтобы попасть к специалисту, твой общий врач даёт тебе направление.',
     },
     {
-      id: 'b1-sb-8',
+      id: 'b1-sb-11',
       target: 'El hospital atiende los casos graves, las operaciones y las urgencias.',
       chunks: ['El', 'hospital', 'atiende', 'los', 'casos', 'graves,', 'las', 'operaciones', 'y', 'las', 'urgencias.'],
       translation: 'Больница занимается тяжёлыми случаями, операциями и скорой помощью.',
+    },
+    {
+      id: 'b1-sb-12',
+      target: 'Hay problemas: las listas de espera son largas, hay pocos médicos y hay mucha gente.',
+      chunks: ['Hay', 'problemas:', 'las', 'listas', 'de', 'espera', 'son', 'largas,', 'hay', 'pocos', 'médicos', 'y', 'hay', 'mucha', 'gente.'],
+      translation: 'Есть проблемы: очереди длинные, мало врачей и много людей.',
     },
   ],
   matchingRounds: [
     {
       id: 'b1-mr-1',
-      title: 'Основные термины',
+      title: 'Первая часть текста',
       subtitle: 'Соедините испанский термин с переводом.',
       leftLabel: 'Español',
       rightLabel: 'Перевод',
       pairs: [
-        { id: 'b1-m1-1', left: 'los impuestos', right: 'налоги', audioText: 'los impuestos' },
-        { id: 'b1-m1-2', left: 'un seguro', right: 'страховка', audioText: 'un seguro' },
-        { id: 'b1-m1-3', left: 'el centro de salud', right: 'поликлиника', audioText: 'el centro de salud' },
-        { id: 'b1-m1-4', left: 'el médico de cabecera', right: 'общий врач', audioText: 'el médico de cabecera' },
-        { id: 'b1-m1-5', left: 'la tarjeta sanitaria', right: 'медицинская карта', audioText: 'la tarjeta sanitaria' },
-        { id: 'b1-m1-6', left: 'una derivación', right: 'направление к специалисту', audioText: 'una derivación' },
+        { id: 'b1-m1-1', left: 'sistema de salud público', right: 'государственная система здравоохранения', audioText: 'sistema de salud público' },
+        { id: 'b1-m1-2', left: 'comunidad autónoma', right: 'автономное сообщество', audioText: 'comunidad autónoma' },
+        { id: 'b1-m1-3', left: 'los impuestos', right: 'налоги', audioText: 'los impuestos' },
+        { id: 'b1-m1-4', left: 'un seguro', right: 'страховка', audioText: 'un seguro' },
+        { id: 'b1-m1-5', left: 'tener derecho a', right: 'иметь право на', audioText: 'tener derecho a' },
+        { id: 'b1-m1-6', left: 'las urgencias', right: 'скорая помощь', audioText: 'las urgencias' },
       ],
     },
     {
       id: 'b1-mr-2',
-      title: 'Услуги, права и проблемы',
+      title: 'Вторая часть текста',
       subtitle: 'Соедините выражения из второй части билета с переводом.',
       leftLabel: 'Español',
       rightLabel: 'Перевод',
       pairs: [
-        { id: 'b1-m2-1', left: 'tener derecho a', right: 'иметь право на', audioText: 'tener derecho a' },
-        { id: 'b1-m2-2', left: 'las urgencias', right: 'скорая помощь', audioText: 'las urgencias' },
-        { id: 'b1-m2-3', left: 'medicinas con descuento', right: 'лекарства со скидкой', audioText: 'medicinas con descuento' },
-        { id: 'b1-m2-4', left: 'el documento de paciente', right: 'документ пациента', audioText: 'el documento de paciente' },
-        { id: 'b1-m2-5', left: 'los casos graves', right: 'тяжёлые случаи', audioText: 'los casos graves' },
-        { id: 'b1-m2-6', left: 'mucha gente', right: 'много людей', audioText: 'mucha gente' },
+        { id: 'b1-m2-1', left: 'medicinas con descuento', right: 'лекарства со скидкой', audioText: 'medicinas con descuento' },
+        { id: 'b1-m2-2', left: 'el centro de salud', right: 'поликлиника', audioText: 'el centro de salud' },
+        { id: 'b1-m2-3', left: 'el médico de cabecera', right: 'общий врач', audioText: 'el médico de cabecera' },
+        { id: 'b1-m2-4', left: 'la tarjeta sanitaria', right: 'медицинская карта', audioText: 'la tarjeta sanitaria' },
+        { id: 'b1-m2-5', left: 'una derivación', right: 'направление к специалисту', audioText: 'una derivación' },
+        { id: 'b1-m2-6', left: 'las listas de espera', right: 'очереди ожидания', audioText: 'las listas de espera' },
       ],
     },
     {
@@ -697,44 +764,106 @@ export const BILLETE_1: BilleteData = {
       rightLabel: 'Вторая часть',
       pairs: [
         { id: 'b1-m3-1', left: 'comunidad', right: 'autónoma', audioText: 'comunidad autónoma' },
-        { id: 'b1-m3-2', left: 'atención', right: 'primaria', audioText: 'atención primaria' },
+        { id: 'b1-m3-2', left: 'medicinas', right: 'con descuento', audioText: 'medicinas con descuento' },
         { id: 'b1-m3-3', left: 'médico', right: 'de cabecera', audioText: 'médico de cabecera' },
-        { id: 'b1-m3-4', left: 'tarjeta', right: 'sanitaria', audioText: 'tarjeta sanitaria' },
-        { id: 'b1-m3-5', left: 'listas', right: 'de espera', audioText: 'listas de espera' },
-        { id: 'b1-m3-6', left: 'medicinas', right: 'con descuento', audioText: 'medicinas con descuento' },
+        { id: 'b1-m3-4', left: 'atención', right: 'primaria', audioText: 'atención primaria' },
+        { id: 'b1-m3-5', left: 'tarjeta', right: 'sanitaria', audioText: 'tarjeta sanitaria' },
+        { id: 'b1-m3-6', left: 'listas', right: 'de espera', audioText: 'listas de espera' },
       ],
     },
   ],
-  sortingRounds: [
+  sentenceHalvesRounds: [
     {
-      id: 'b1-sr-1',
-      title: 'Sanidad pública и Sanidad privada',
-      instruction: 'Распределите фразы между государственной и частной медициной.',
-      bucketA: { label: 'Sanidad pública', subtitle: 'Государственная медицина', illustration: 'sanidad-publica' },
-      bucketB: { label: 'Sanidad privada', subtitle: 'Частная медицина', illustration: 'sanidad-privada' },
-      items: [
-        { id: 'b1-s1-1', text: 'Es gratis o casi gratis', translation: 'Бесплатная или почти бесплатная', bucket: 'A' },
-        { id: 'b1-s1-2', text: 'Es de empresas', translation: 'Принадлежит компаниям', bucket: 'B' },
-        { id: 'b1-s1-3', text: 'El Estado la paga con los impuestos', translation: 'Государство оплачивает её налогами', bucket: 'A' },
-        { id: 'b1-s1-4', text: 'La gente paga un seguro', translation: 'Люди платят за страховку', bucket: 'B' },
-        { id: 'b1-s1-5', text: 'La gente paga cada visita', translation: 'Люди оплачивают каждый визит', bucket: 'B' },
-        { id: 'b1-s1-6', text: 'Ofrece medicinas con descuento', translation: 'Предлагает лекарства со скидкой', bucket: 'A' },
-        { id: 'b1-s1-7', text: 'Las listas de espera son largas', translation: 'Очереди ожидания длинные', bucket: 'A' },
+      id: 'b1-sh-1',
+      pairs: [
+        {
+          id: 'b1-h1-1',
+          start: 'En España hay',
+          end: 'un sistema de salud público.',
+          translation: 'В Испании есть государственная система здравоохранения.',
+        },
+        {
+          id: 'b1-h1-2',
+          start: 'Cada comunidad autónoma',
+          end: 'lo organiza en su región.',
+          translation: 'Каждое автономное сообщество организует её в своём регионе.',
+        },
+        {
+          id: 'b1-h1-3',
+          start: 'La sanidad pública es',
+          end: 'gratis o casi gratis.',
+          translation: 'Государственная медицина бесплатная или почти бесплатная.',
+        },
+        {
+          id: 'b1-h1-4',
+          start: 'El Estado la paga',
+          end: 'con los impuestos.',
+          translation: 'Государство оплачивает её за счёт налогов.',
+        },
+        {
+          id: 'b1-h1-5',
+          start: 'Allí la gente paga un seguro',
+          end: 'o paga cada visita.',
+          translation: 'Там люди платят за страховку или оплачивают каждый визит.',
+        },
       ],
     },
     {
-      id: 'b1-sr-2',
-      title: 'Centro de salud и Hospital',
-      instruction: 'Определите, что относится к поликлинике, а что — к больнице.',
-      bucketA: { label: 'Centro de salud', subtitle: 'Поликлиника (Atención primaria)', illustration: 'centro-salud' },
-      bucketB: { label: 'Hospital', subtitle: 'Больница', illustration: 'hospital-urgencias' },
-      items: [
-        { id: 'b1-s2-1', text: 'Trabaja tu médico de cabecera', translation: 'Работает твой общий врач', bucket: 'A' },
-        { id: 'b1-s2-2', text: 'Atiende los casos graves', translation: 'Занимается тяжёлыми случаями', bucket: 'B' },
-        { id: 'b1-s2-3', text: 'Esto es la atención primaria', translation: 'Это первичная медицинская помощь', bucket: 'A' },
-        { id: 'b1-s2-4', text: 'Atiende las operaciones', translation: 'Проводит операции', bucket: 'B' },
-        { id: 'b1-s2-5', text: 'Te da una derivación al especialista', translation: 'Выдаёт направление к специалисту', bucket: 'A' },
-        { id: 'b1-s2-6', text: 'Atiende las urgencias', translation: 'Принимает по скорой помощи', bucket: 'B' },
+      id: 'b1-sh-2',
+      pairs: [
+        {
+          id: 'b1-h2-1',
+          start: 'Las personas que viven en España',
+          end: 'tienen derecho a la sanidad pública.',
+          translation: 'Люди, живущие в Испании, имеют право на государственную медицину.',
+        },
+        {
+          id: 'b1-h2-2',
+          start: 'Los extranjeros también',
+          end: 'reciben ayuda en urgencias.',
+          translation: 'Иностранцы также получают помощь в скорой помощи.',
+        },
+        {
+          id: 'b1-h2-3',
+          start: 'La sanidad pública ofrece consultas,',
+          end: 'operaciones, urgencias y medicinas con descuento.',
+          translation: 'Государственная медицина предлагает консультации, операции, скорую и лекарства со скидкой.',
+        },
+        {
+          id: 'b1-h2-4',
+          start: 'Primero vas al centro de salud.',
+          end: 'Allí trabaja tu médico de cabecera.',
+          translation: 'Сначала ты идёшь в поликлинику. Там работает твой общий врач.',
+        },
+        {
+          id: 'b1-h2-5',
+          start: 'Para ir al médico',
+          end: 'usas la tarjeta sanitaria.',
+          translation: 'Чтобы пойти к врачу, ты используешь медицинскую карту.',
+        },
+      ],
+    },
+    {
+      id: 'b1-sh-3',
+      pairs: [
+        {
+          id: 'b1-h3-1',
+          start: 'Para ver a un especialista,',
+          end: 'tu médico de cabecera te da una derivación.',
+          translation: 'Чтобы попасть к специалисту, твой общий врач даёт тебе направление.',
+        },
+        {
+          id: 'b1-h3-2',
+          start: 'El hospital atiende los casos graves,',
+          end: 'las operaciones y las urgencias.',
+          translation: 'Больница занимается тяжёлыми случаями, операциями и скорой помощью.',
+        },
+        {
+          id: 'b1-h3-3',
+          start: 'Hay problemas: las listas de espera son largas,',
+          end: 'hay pocos médicos y hay mucha gente.',
+          translation: 'Есть проблемы: очереди длинные, мало врачей и много людей.',
+        },
       ],
     },
   ],
@@ -864,58 +993,6 @@ export const BILLETE_1: BilleteData = {
       isTrue: false,
       sourceQuote: 'Hay problemas: las listas de espera son largas, hay pocos médicos y hay mucha gente.',
       explanationRu: 'Неверно (Falso). Очереди длинные (listas de espera largas), врачей мало (pocos médicos) и много людей (mucha gente).',
-    },
-    {
-      id: 'b1-q-op-1',
-      type: 'open',
-      questionEs: '¿Dónde vas primero cuando necesitas ir al médico y cómo se llama tu médico allí?',
-      questionRu: 'Куда ты идёшь сначала, когда нужно к врачу, и как там называется твой врач?',
-      modelAnswerEs: 'Primero vas al centro de salud. Allí trabaja tu médico de cabecera.',
-      modelAnswerRu: 'Сначала ты идёшь в поликлинику (centro de salud). Там работает твой общий врач (médico de cabecera).',
-      requiredKeywords: [
-        { label: 'centro de salud', variants: ['centro de salud'] },
-        { label: 'médico de cabecera', variants: ['médico de cabecera', 'medico de cabecera'] },
-      ],
-      sourceQuote: 'Primero vas al centro de salud. Allí trabaja tu médico de cabecera. Esto es la atención primaria.',
-    },
-    {
-      id: 'b1-q-op-2',
-      type: 'open',
-      questionEs: '¿Qué documento usas para ir al médico y qué es?',
-      questionRu: 'Какой документ ты используешь для похода к врачу и что это такое?',
-      modelAnswerEs: 'Para ir al médico usas la tarjeta sanitaria. Es tu documento de paciente.',
-      modelAnswerRu: 'Чтобы пойти к врачу, используешь медицинскую карту (tarjeta sanitaria). Это твой документ пациента.',
-      requiredKeywords: [
-        { label: 'tarjeta sanitaria', variants: ['tarjeta sanitaria'] },
-        { label: 'documento de paciente', variants: ['documento de paciente', 'paciente'] },
-      ],
-      sourceQuote: 'Para ir al médico usas la tarjeta sanitaria. Es tu documento de paciente.',
-    },
-    {
-      id: 'b1-q-op-3',
-      type: 'open',
-      questionEs: '¿Qué te da tu médico de cabecera para ver a un especialista?',
-      questionRu: 'Что даёт тебе общий врач, чтобы попасть к узкому специалисту?',
-      modelAnswerEs: 'Tu médico de cabecera te da una derivación.',
-      modelAnswerRu: 'Общий врач даёт тебе направление (una derivación).',
-      requiredKeywords: [
-        { label: 'derivación', variants: ['derivación', 'derivacion'] },
-      ],
-      sourceQuote: 'Para ver a un especialista, tu médico de cabecera te da una derivación.',
-    },
-    {
-      id: 'b1-q-op-4',
-      type: 'open',
-      questionEs: '¿Cuáles son los tres problemas mencionados en el texto?',
-      questionRu: 'Какие три проблемы упоминаются в тексте?',
-      modelAnswerEs: 'Las listas de espera son largas, hay pocos médicos y hay mucha gente.',
-      modelAnswerRu: 'Длинные очереди (listas de espera), мало врачей (pocos médicos) и много людей (mucha gente).',
-      requiredKeywords: [
-        { label: 'listas de espera', variants: ['listas de espera', 'lista de espera'] },
-        { label: 'pocos médicos', variants: ['pocos médicos', 'pocos medicos'] },
-        { label: 'mucha gente', variants: ['mucha gente', 'gente'] },
-      ],
-      sourceQuote: 'Hay problemas: las listas de espera son largas, hay pocos médicos y hay mucha gente.',
     },
   ],
 };
