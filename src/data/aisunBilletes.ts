@@ -1,11 +1,36 @@
 import type { BilleteData } from './billetes';
+import { AISUN_BILLETES_EXTRA_1 } from './aisunBilletesExtra1';
+import { AISUN_BILLETES_EXTRA_2 } from './aisunBilletesExtra2';
+import diaMuertosImg from '../assets/images/fiestas_dia_muertos_1796843204690.jpg';
+import tomatinaImg from '../assets/images/fiestas_tomatina_espana_1796843203981.jpg';
+import flamencoImg from '../assets/images/ritmos_flamenco_andalucia_1796843205133.jpg';
 
 export const AISUN_BILLETE_1: BilleteData = {
   id: 'aisun-fiestas',
   number: 1,
-  tabLabel: 'Билет 1. Fiestas hispanas',
+  tabLabel: '1. Fiestas',
   titleEs: 'Las fiestas más populares del mundo hispano',
   subtitleRu: 'Самые популярные праздники испаноязычного мира',
+  audioUrl: 'audio/aisun/aisun-fiestas.mp3',
+  paragraphAudioUrls: {
+    1: 'audio/aisun/aisun-fiestas-p1.mp3',
+    2: 'audio/aisun/aisun-fiestas-p2.mp3',
+    3: 'audio/aisun/aisun-fiestas-p3.mp3',
+  },
+  photoGallery: [
+    {
+      src: diaMuertosImg,
+      title: 'El Día de Muertos en México',
+      subtitle: 'Алтарь с цветами, едой и фотографиями близких',
+      alt: 'Традиционный мексиканский алтарь Дня мёртвых с бархатцами, свечами и портретами',
+    },
+    {
+      src: tomatinaImg,
+      title: 'La Tomatina en Buñol',
+      subtitle: 'Весёлый праздник недалеко от Валенсии',
+      alt: 'Праздник Ла Томатина на солнечных улицах Буньоля в Испании',
+    },
+  ],
   heroIllustration: 'fiestas-altar',
   visualShowcase: [
     {
@@ -361,9 +386,16 @@ export const AISUN_BILLETE_1: BilleteData = {
 export const AISUN_BILLETE_2: BilleteData = {
   id: 'aisun-espanol',
   number: 2,
-  tabLabel: 'Билет 2. Español: España y América',
+  tabLabel: '2. El español',
   titleEs: 'El español de España y de América Latina',
   subtitleRu: 'Испанский язык Испании и Латинской Америки',
+  audioUrl: 'audio/aisun/aisun-espanol.mp3',
+  paragraphAudioUrls: {
+    1: 'audio/aisun/aisun-espanol-p1.mp3',
+    2: 'audio/aisun/aisun-espanol-p2.mp3',
+    3: 'audio/aisun/aisun-espanol-p3.mp3',
+    4: 'audio/aisun/aisun-espanol-p4.mp3',
+  },
   heroIllustration: 'espanol-mapa',
   visualShowcase: [
     {
@@ -719,9 +751,24 @@ export const AISUN_BILLETE_2: BilleteData = {
 export const AISUN_BILLETE_3: BilleteData = {
   id: 'aisun-ritmos',
   number: 3,
-  tabLabel: 'Билет 3. Ritmos hispanos',
+  tabLabel: '3. Ritmos hispanos',
   titleEs: 'Ritmos hispanos más populares',
   subtitleRu: 'Самые популярные испаноязычные ритмы',
+  audioUrl: 'audio/aisun/aisun-ritmos.mp3',
+  paragraphAudioUrls: {
+    1: 'audio/aisun/aisun-ritmos-p1.mp3',
+    2: 'audio/aisun/aisun-ritmos-p2.mp3',
+    3: 'audio/aisun/aisun-ritmos-p3.mp3',
+    4: 'audio/aisun/aisun-ritmos-p4.mp3',
+  },
+  photoGallery: [
+    {
+      src: flamencoImg,
+      title: 'El flamenco en Andalucía',
+      subtitle: 'Гитара, пение и страстный танец юга Испании',
+      alt: 'Выступление фламенко с танцовщицей и гитаристом в андалузском дворике',
+    },
+  ],
   heroIllustration: 'ritmos-caribe',
   visualShowcase: [
     {
@@ -1073,4 +1120,6 @@ export const AISUN_BILLETES: BilleteData[] = [
   AISUN_BILLETE_1,
   AISUN_BILLETE_2,
   AISUN_BILLETE_3,
+  ...AISUN_BILLETES_EXTRA_1,
+  ...AISUN_BILLETES_EXTRA_2,
 ];

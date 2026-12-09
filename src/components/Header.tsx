@@ -1,4 +1,4 @@
-export type TrackId = 'kirill-katia' | 'aisun';
+export type TrackId = 'kirill-katia' | 'aisun' | 'tulya';
 
 interface HeaderProps {
   activeTrack: TrackId;
@@ -9,8 +9,8 @@ interface HeaderProps {
 export function Header({ activeTrack, onSelectTrack, onJumpToSection }: HeaderProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-sky-200/80 bg-white/95 backdrop-blur-xs">
-      <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-        <div className="flex items-center gap-6 sm:gap-8">
+      <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+        <div className="flex items-center gap-5 sm:gap-8 min-w-0">
           <button
             type="button"
             onClick={() => {
@@ -42,11 +42,11 @@ export function Header({ activeTrack, onSelectTrack, onJumpToSection }: HeaderPr
           </button>
         </div>
 
-        <div className="shrink-0">
+        <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
           <button
             type="button"
             onClick={() => onJumpToSection('sec-questions')}
-            className="rounded-xl bg-blue-600 px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-blue-700 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            className="rounded-xl bg-blue-600 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-blue-700 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
             К вопросам
           </button>

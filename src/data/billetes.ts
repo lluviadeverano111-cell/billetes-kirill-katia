@@ -95,6 +95,18 @@ export interface VisualShowcaseItem {
   illustration: IllustrationId;
 }
 
+export interface WordGlossaryEntry {
+  ru: string;
+  note?: string;
+}
+
+export interface PhotoGalleryItem {
+  src: string;
+  title: string;
+  subtitle: string;
+  alt: string;
+}
+
 export interface BilleteData {
   id: string;
   number: number;
@@ -102,9 +114,14 @@ export interface BilleteData {
   titleEs: string;
   subtitleRu: string;
   heroIllustration?: IllustrationId;
+  heroImage?: string;
+  audioUrl?: string;
+  paragraphAudioUrls?: Record<number, string>;
+  photoGallery?: PhotoGalleryItem[];
   visualShowcase?: VisualShowcaseItem[];
   paragraphs: TextParagraph[];
   vocabulary: VocabItem[];
+  wordGlossary?: Record<string, WordGlossaryEntry>;
   fillBlanks: FillBlankItem[];
   sentenceBuilders: SentenceBuildItem[];
   matchingRounds: MatchingRound[];
@@ -151,7 +168,7 @@ export const SPANISH_ACCENTS = ['á', 'é', 'í', 'ó', 'ú', 'ñ', '¿', '¡'];
 export const BILLETE_1: BilleteData = {
   id: 'billete-1',
   number: 1,
-  tabLabel: 'Билет 1',
+  tabLabel: 'Билет 1 · Sistema de salud',
   titleEs: 'Billete 1. Sistema de salud en España',
   subtitleRu:
     'Государственная и частная медицина, права пациентов, центр здоровья, общий врач, медицинская карта, направление и проблемы системы',

@@ -13,7 +13,16 @@ export type IllustrationId =
   | 'espanol-mapa'
   | 'espanol-vocab'
   | 'ritmos-caribe'
-  | 'ritmos-baile';
+  | 'ritmos-baile'
+  | 'publica-vs-privada'
+  | 'derecho-universal'
+  | 'financiacion-impuestos'
+  | 'argentina-salud'
+  | 'argentina-barrio'
+  | 'ceramica-taller'
+  | 'dibujo-cuaderno'
+  | 'arcilla-horno'
+  | 'argentina-universidad';
 
 interface VocabIllustrationProps {
   id: IllustrationId;
@@ -45,6 +54,15 @@ export function VocabIllustration({ id, alt, className = 'w-full h-full' }: Voca
       {id === 'espanol-vocab' && <EspanolVocabScene />}
       {id === 'ritmos-caribe' && <RitmosCaribeScene />}
       {id === 'ritmos-baile' && <RitmosBaileScene />}
+      {id === 'publica-vs-privada' && <PublicaVsPrivadaScene />}
+      {id === 'derecho-universal' && <DerechoUniversalScene />}
+      {id === 'financiacion-impuestos' && <FinanciacionImpuestosScene />}
+      {id === 'argentina-salud' && <ArgentinaSaludScene />}
+      {id === 'argentina-barrio' && <ArgentinaBarrioScene />}
+      {id === 'ceramica-taller' && <CeramicaTallerScene />}
+      {id === 'dibujo-cuaderno' && <DibujoCuadernoScene />}
+      {id === 'arcilla-horno' && <ArcillaHornoScene />}
+      {id === 'argentina-universidad' && <ArgentinaUniversidadScene />}
     </svg>
   );
 }
@@ -967,4 +985,432 @@ function RitmosBaileScene() {
     </>
   );
 }
+
+/* 16. Sanidad Pública vs Privada — Split comparison editorial illustration */
+function PublicaVsPrivadaScene() {
+  return (
+    <>
+      {/* Left half: Public healthcare (sky blue) */}
+      <rect x="0" y="0" width="200" height="300" fill="#DBEAFE" />
+      <rect x="0" y="232" width="200" height="68" fill="#BFDBFE" />
+      {/* Right half: Private healthcare (warm amber/cream) */}
+      <rect x="200" y="0" width="200" height="300" fill="#FEF3C7" />
+      <rect x="200" y="232" width="200" height="68" fill="#FDE68A" />
+      {/* Clean central divider */}
+      <line x1="200" y1="0" x2="200" y2="300" stroke="#FFFFFF" strokeWidth="4" />
+
+      {/* Public Hospital building on left */}
+      <rect x="34" y="102" width="132" height="130" rx="10" fill="#FFFFFF" />
+      <rect x="34" y="102" width="132" height="22" rx="6" fill="#2563EB" />
+      <rect x="82" y="64" width="36" height="36" rx="9" fill="#10B981" />
+      <rect x="96" y="71" width="8" height="22" rx="2" fill="#FFFFFF" />
+      <rect x="89" y="78" width="22" height="8" rx="2" fill="#FFFFFF" />
+      <rect x="52" y="138" width="28" height="24" rx="4" fill="#93C5FD" />
+      <rect x="86" y="138" width="28" height="24" rx="4" fill="#93C5FD" />
+      <rect x="120" y="138" width="28" height="24" rx="4" fill="#93C5FD" />
+      <rect x="82" y="178" width="36" height="54" rx="5" fill="#1D4ED8" />
+      {/* Public label badge */}
+      <rect x="52" y="246" width="96" height="28" rx="14" fill="#1D4ED8" />
+      <text x="100" y="264" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="700" fontFamily="sans-serif">
+        PÚBLICA
+      </text>
+
+      {/* Private Clinic + fast calendar badge on right */}
+      <rect x="234" y="108" width="132" height="124" rx="10" fill="#FFFFFF" />
+      <rect x="234" y="108" width="132" height="18" rx="6" fill="#0F766E" />
+      <rect x="252" y="140" width="96" height="28" rx="6" fill="#CCFBF1" />
+      <rect x="262" y="150" width="44" height="8" rx="4" fill="#0D9488" />
+      {/* Private Insurance Card floating top right */}
+      <rect x="282" y="54" width="88" height="54" rx="9" fill="#F59E0B" />
+      <rect x="294" y="68" width="22" height="14" rx="3" fill="#FEF3C7" />
+      <rect x="294" y="90" width="54" height="6" rx="3" fill="#FFFFFF" opacity="0.9" />
+      <rect x="278" y="182" width="44" height="50" rx="5" fill="#0F766E" />
+      {/* Private label badge */}
+      <rect x="252" y="246" width="96" height="28" rx="14" fill="#0F766E" />
+      <text x="300" y="264" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="700" fontFamily="sans-serif">
+        PRIVADA
+      </text>
+
+      {/* Center comparison emblem */}
+      <circle cx="200" cy="150" r="22" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="3" />
+      <text x="200" y="155" textAnchor="middle" fill="#1E293B" fontSize="13" fontWeight="800" fontFamily="sans-serif">
+        VS
+      </text>
+    </>
+  );
+}
+
+/* 17. Derecho Universal — Diverse residents, family, and Tarjeta Sanitaria shield */
+function DerechoUniversalScene() {
+  return (
+    <>
+      <rect width="400" height="300" fill="#ECFEFF" />
+      <circle cx="326" cy="74" r="68" fill="#BAE6FD" opacity="0.55" />
+      <circle cx="72" cy="240" r="76" fill="#FEF3C7" opacity="0.7" />
+      <rect x="0" y="236" width="400" height="64" fill="#E0F2FE" />
+
+      {/* Central protective universal healthcare shield */}
+      <path
+        d="M 200 38 L 274 64 L 274 134 C 274 186 242 220 200 236 C 158 220 126 186 126 134 L 126 64 Z"
+        fill="#FFFFFF"
+        stroke="#0284C7"
+        strokeWidth="5"
+      />
+      <path
+        d="M 200 52 L 260 73 L 260 132 C 260 176 234 205 200 220 C 166 205 140 176 140 132 L 140 73 Z"
+        fill="#E0F2FE"
+      />
+      {/* Heart + medical cross inside shield */}
+      <rect x="190" y="96" width="20" height="58" rx="5" fill="#10B981" />
+      <rect x="171" y="115" width="58" height="20" rx="5" fill="#10B981" />
+
+      {/* Left resident silhouette */}
+      <circle cx="76" cy="146" r="20" fill="#F59E0B" />
+      <path d="M 46 236 C 46 196 58 176 76 176 C 94 176 106 196 106 236 Z" fill="#2563EB" />
+
+      {/* Right resident + child silhouettes */}
+      <circle cx="316" cy="142" r="20" fill="#EA580C" />
+      <path d="M 286 236 C 286 194 298 174 316 174 C 334 174 346 194 346 236 Z" fill="#0D9488" />
+      <circle cx="358" cy="176" r="14" fill="#FBBF24" />
+      <path d="M 338 236 C 338 210 346 198 358 198 C 370 198 378 210 378 236 Z" fill="#F97316" />
+
+      {/* European Health Card mini-badge at bottom center */}
+      <rect x="134" y="246" width="132" height="36" rx="10" fill="#1D4ED8" />
+      <circle cx="156" cy="264" r="9" fill="#FDE047" />
+      <rect x="174" y="258" width="76" height="6" rx="3" fill="#FFFFFF" />
+      <rect x="174" y="268" width="50" height="5" rx="2.5" fill="#93C5FD" />
+    </>
+  );
+}
+
+/* 18. Financiación por Impuestos — Taxes flowing into public healthcare budget */
+function FinanciacionImpuestosScene() {
+  return (
+    <>
+      <rect width="400" height="300" fill="#F0F9FF" />
+      <circle cx="96" cy="84" r="76" fill="#FEF3C7" opacity="0.7" />
+      <circle cx="322" cy="218" r="82" fill="#CCFBF1" opacity="0.65" />
+
+      {/* Left: Euro tax coins stack */}
+      <g transform="translate(46, 108)">
+        <ellipse cx="44" cy="112" rx="36" ry="12" fill="#D97706" />
+        <rect x="8" y="96" width="72" height="16" fill="#F59E0B" />
+        <ellipse cx="44" cy="96" rx="36" ry="12" fill="#FBBF24" />
+
+        <rect x="8" y="76" width="72" height="16" fill="#F59E0B" />
+        <ellipse cx="44" cy="76" rx="36" ry="12" fill="#FDE047" />
+
+        <circle cx="44" cy="40" r="28" fill="#F59E0B" stroke="#FFFFFF" strokeWidth="4" />
+        <text x="44" y="49" textAnchor="middle" fill="#FFFFFF" fontSize="26" fontWeight="800" fontFamily="sans-serif">
+          €
+        </text>
+      </g>
+
+      {/* Curved flow arrows from taxes to public hospital */}
+      <path
+        d="M 134 152 Q 186 112 226 144"
+        fill="none"
+        stroke="#0284C7"
+        strokeWidth="6"
+        strokeLinecap="round"
+        strokeDasharray="10 8"
+      />
+      <polygon points="224,132 242,148 220,154" fill="#0284C7" />
+
+      {/* Right: Public hospital + budget bars */}
+      <rect x="246" y="72" width="118" height="148" rx="12" fill="#FFFFFF" stroke="#BAE6FD" strokeWidth="3" />
+      <rect x="246" y="72" width="118" height="26" rx="8" fill="#2563EB" />
+      {/* Medical cross */}
+      <rect x="299" y="112" width="12" height="36" rx="3" fill="#10B981" />
+      <rect x="287" y="124" width="36" height="12" rx="3" fill="#10B981" />
+      {/* Budget allocation bars */}
+      <rect x="264" y="164" width="82" height="10" rx="5" fill="#E0F2FE" />
+      <rect x="264" y="164" width="64" height="10" rx="5" fill="#0284C7" />
+      <rect x="264" y="182" width="82" height="10" rx="5" fill="#E0F2FE" />
+      <rect x="264" y="182" width="48" height="10" rx="5" fill="#14B8A6" />
+      <rect x="264" y="200" width="82" height="10" rx="5" fill="#E0F2FE" />
+      <rect x="264" y="200" width="72" height="10" rx="5" fill="#F59E0B" />
+
+      {/* Bottom ribbon */}
+      <rect x="44" y="246" width="312" height="28" rx="14" fill="#FFFFFF" stroke="#BAE6FD" strokeWidth="2" />
+      <text x="200" y="264" textAnchor="middle" fill="#1E3A8A" fontSize="11.5" fontWeight="700" fontFamily="sans-serif">
+        IMPUESTOS → PRESUPUESTO → SANIDAD
+      </text>
+    </>
+  );
+}
+
+/* 19. Sistema de Salud en Argentina — Modern Argentine public hospital with celeste/white/sun accents */
+function ArgentinaSaludScene() {
+  return (
+    <>
+      <rect width="400" height="300" fill="#EFF6FF" />
+      <rect width="400" height="224" fill="#DBEAFE" />
+      {/* Golden Sol de Mayo sun */}
+      <circle cx="332" cy="64" r="28" fill="#F59E0B" />
+      <circle cx="332" cy="64" r="38" fill="#FDE047" opacity="0.45" />
+      {/* Soft clouds */}
+      <rect x="38" y="48" width="76" height="18" rx="9" fill="#FFFFFF" opacity="0.9" />
+      <rect x="56" y="38" width="44" height="16" rx="8" fill="#FFFFFF" opacity="0.9" />
+      {/* Ground plaza */}
+      <rect x="0" y="224" width="400" height="76" fill="#E0F2FE" />
+      <rect x="0" y="224" width="400" height="8" fill="#7DD3FC" />
+
+      {/* Main Argentine Hospital building */}
+      <rect x="86" y="94" width="228" height="130" rx="10" fill="#FFFFFF" />
+      {/* Argentine celeste-white-celeste architectural cornice */}
+      <rect x="86" y="94" width="228" height="7" rx="2" fill="#38BDF8" />
+      <rect x="86" y="101" width="228" height="7" fill="#F8FAFC" />
+      <rect x="86" y="108" width="228" height="7" fill="#38BDF8" />
+
+      {/* Medical cross badge on top */}
+      <rect x="180" y="50" width="40" height="40" rx="10" fill="#0284C7" />
+      <rect x="195" y="58" width="10" height="24" rx="2.5" fill="#FFFFFF" />
+      <rect x="188" y="65" width="24" height="10" rx="2.5" fill="#FFFFFF" />
+
+      {/* Windows */}
+      <rect x="106" y="128" width="38" height="26" rx="5" fill="#7DD3FC" />
+      <rect x="156" y="128" width="38" height="26" rx="5" fill="#7DD3FC" />
+      <rect x="206" y="128" width="38" height="26" rx="5" fill="#7DD3FC" />
+      <rect x="256" y="128" width="38" height="26" rx="5" fill="#7DD3FC" />
+
+      {/* Main entrance */}
+      <rect x="158" y="170" width="84" height="54" rx="6" fill="#1D4ED8" />
+      <rect x="172" y="180" width="24" height="44" rx="3" fill="#E0F2FE" />
+      <rect x="204" y="180" width="24" height="44" rx="3" fill="#E0F2FE" />
+
+      {/* Jacaranda / Buenos Aires boulevard trees */}
+      <circle cx="48" cy="182" r="24" fill="#818CF8" />
+      <circle cx="38" cy="174" r="14" fill="#A5B4FC" />
+      <rect x="44" y="198" width="8" height="26" rx="3" fill="#78350F" />
+
+      <circle cx="352" cy="182" r="24" fill="#818CF8" />
+      <circle cx="362" cy="174" r="14" fill="#A5B4FC" />
+      <rect x="348" y="198" width="8" height="26" rx="3" fill="#78350F" />
+
+      {/* Bottom badge */}
+      <rect x="106" y="248" width="188" height="28" rx="14" fill="#0284C7" />
+      <text x="200" y="266" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="700" fontFamily="sans-serif">
+        ARGENTINA · SALUD
+      </text>
+    </>
+  );
+}
+
+/* 20. Salita de Barrio — Argentine primary care neighborhood clinic */
+function ArgentinaBarrioScene() {
+  return (
+    <>
+      <rect width="400" height="300" fill="#F0F9FF" />
+      <circle cx="78" cy="64" r="28" fill="#FDE047" />
+      {/* Neighborhood ground & trees */}
+      <rect x="0" y="226" width="400" height="74" fill="#DBEAFE" />
+      <circle cx="68" cy="192" r="26" fill="#34D399" />
+      <rect x="64" y="206" width="8" height="24" rx="3" fill="#92400E" />
+      <circle cx="332" cy="192" r="26" fill="#34D399" />
+      <rect x="328" y="206" width="8" height="24" rx="3" fill="#92400E" />
+
+      {/* Local neighborhood salita */}
+      <rect x="116" y="132" width="168" height="96" rx="8" fill="#FFFFFF" />
+      <rect x="112" y="122" width="176" height="14" rx="4" fill="#0284C7" />
+      <rect x="184" y="96" width="32" height="32" rx="8" fill="#10B981" />
+      <rect x="196" y="102" width="8" height="20" rx="2" fill="#FFFFFF" />
+      <rect x="190" y="108" width="20" height="8" rx="2" fill="#FFFFFF" />
+
+      {/* Door & windows */}
+      <rect x="182" y="172" width="36" height="56" rx="4" fill="#2563EB" />
+      <rect x="132" y="160" width="34" height="26" rx="4" fill="#BAE6FD" />
+      <rect x="234" y="160" width="34" height="26" rx="4" fill="#BAE6FD" />
+
+      {/* Label ribbon */}
+      <rect x="128" y="248" width="144" height="26" rx="13" fill="#FFFFFF" stroke="#BAE6FD" strokeWidth="2" />
+      <text x="200" y="265" textAnchor="middle" fill="#1E3A8A" fontSize="11.5" fontWeight="700" fontFamily="sans-serif">
+        SALITA DE BARRIO
+      </text>
+    </>
+  );
+}
+
+/* 21. Taller de Cerámica — Sunlit pottery studio with terracotta vases & wheel */
+function CeramicaTallerScene() {
+  return (
+    <>
+      <rect width="400" height="300" fill="#FFF7ED" />
+      {/* Warm sunlit studio window */}
+      <rect x="34" y="28" width="136" height="122" rx="10" fill="#E0F2FE" stroke="#FDBA74" strokeWidth="4" />
+      <line x1="102" y1="28" x2="102" y2="150" stroke="#FDBA74" strokeWidth="4" />
+      <line x1="34" y1="88" x2="170" y2="88" stroke="#FDBA74" strokeWidth="4" />
+      <circle cx="136" cy="58" r="16" fill="#FDE047" />
+
+      {/* Wooden shelf with handmade ceramic vessels */}
+      <rect x="200" y="96" width="166" height="10" rx="4" fill="#B45309" />
+      {/* Terracotta amphora */}
+      <ellipse cx="236" cy="76" rx="16" ry="20" fill="#EA580C" />
+      <rect x="228" y="48" width="16" height="14" rx="4" fill="#C2410C" />
+      <rect x="225" y="45" width="22" height="5" rx="2.5" fill="#EA580C" />
+      {/* Glazed sky-blue mug */}
+      <rect x="274" y="64" width="26" height="32" rx="5" fill="#0284C7" />
+      <path d="M300 72 C311 72 311 88 300 88" fill="none" stroke="#0284C7" strokeWidth="4" />
+      {/* Cream stoneware bowl */}
+      <path d="M320 74 Q338 102 356 74 Z" fill="#FDE68A" stroke="#D97706" strokeWidth="2.5" />
+
+      {/* Potter's workbench */}
+      <rect x="0" y="206" width="400" height="94" fill="#FED7AA" />
+      <rect x="0" y="200" width="400" height="12" fill="#D97706" />
+
+      {/* Potter's wheel & wet clay vase in progress */}
+      <rect x="132" y="182" width="136" height="18" rx="6" fill="#475569" />
+      <rect x="164" y="172" width="72" height="12" rx="5" fill="#94A3B8" />
+      <path
+        d="M178 172 C170 152 176 130 186 116 L214 116 C224 130 230 152 222 172 Z"
+        fill="#C2410C"
+      />
+      <ellipse cx="200" cy="116" rx="15" ry="5" fill="#7C2D12" />
+
+      {/* Brushes & clay carving tools jar */}
+      <rect x="52" y="160" width="38" height="40" rx="6" fill="#0D9488" />
+      <rect x="60" y="128" width="5" height="34" rx="2" fill="#92400E" transform="rotate(-10 62 145)" />
+      <rect x="70" y="124" width="5" height="38" rx="2" fill="#78350F" />
+      <rect x="79" y="132" width="5" height="30" rx="2" fill="#B45309" transform="rotate(10 81 147)" />
+
+      {/* Bottom studio label */}
+      <rect x="114" y="238" width="172" height="28" rx="14" fill="#9A3412" />
+      <text x="200" y="256" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="700" fontFamily="sans-serif">
+        TALLER DE CERÁMICA
+      </text>
+    </>
+  );
+}
+
+/* 22. Cuaderno de Dibujo — Sketchbook, pencils & botanical sprout */
+function DibujoCuadernoScene() {
+  return (
+    <>
+      <rect width="400" height="300" fill="#FEFCE8" />
+      <circle cx="332" cy="64" r="40" fill="#FEF08A" opacity="0.65" />
+
+      {/* Desk surface */}
+      <rect x="0" y="218" width="400" height="82" fill="#FDE68A" />
+
+      {/* Open sketchbook */}
+      <rect x="64" y="64" width="240" height="162" rx="10" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="3" />
+      <line x1="184" y1="64" x2="184" y2="226" stroke="#CBD5E1" strokeWidth="3" />
+
+      {/* Left page: sketch lines */}
+      <line x1="86" y1="98" x2="160" y2="98" stroke="#94A3B8" strokeWidth="3" strokeLinecap="round" />
+      <line x1="86" y1="116" x2="152" y2="116" stroke="#CBD5E1" strokeWidth="3" strokeLinecap="round" />
+      <line x1="86" y1="134" x2="162" y2="134" stroke="#CBD5E1" strokeWidth="3" strokeLinecap="round" />
+      {/* Small vase doodle */}
+      <ellipse cx="122" cy="178" rx="18" ry="22" fill="none" stroke="#EA580C" strokeWidth="3" />
+      <line x1="112" y1="158" x2="132" y2="158" stroke="#EA580C" strokeWidth="3" />
+
+      {/* Right page: sprouting plant illustration */}
+      <path d="M244 198 C244 162 244 134 244 114" fill="none" stroke="#15803D" strokeWidth="4" strokeLinecap="round" />
+      <path d="M244 156 C220 144 214 126 232 122 C244 120 246 138 244 156 Z" fill="#22C55E" />
+      <path d="M244 140 C268 128 276 110 258 106 C246 104 242 122 244 140 Z" fill="#4ADE80" />
+
+      {/* Diagonal artist pencil */}
+      <g transform="rotate(-24 316 154)">
+        <rect x="306" y="76" width="16" height="134" rx="3" fill="#F59E0B" />
+        <rect x="306" y="76" width="16" height="18" rx="3" fill="#FB7185" />
+        <polygon points="306,210 322,210 314,230" fill="#FDE68A" />
+        <polygon points="311,222 317,222 314,230" fill="#1E293B" />
+      </g>
+
+      {/* Label pill */}
+      <rect x="120" y="246" width="160" height="26" rx="13" fill="#FFFFFF" stroke="#F59E0B" strokeWidth="2" />
+      <text x="200" y="263" textAnchor="middle" fill="#92400E" fontSize="11.5" fontWeight="700" fontFamily="sans-serif">
+        DIBUJO Y CREACIÓN
+      </text>
+    </>
+  );
+}
+
+/* 23. Arcilla Fría y Horno — Ceramic kiln, tools & handmade bowls */
+function ArcillaHornoScene() {
+  return (
+    <>
+      <rect width="400" height="300" fill="#FFFBEB" />
+      <rect x="0" y="218" width="400" height="82" fill="#E2E8F0" />
+
+      {/* Ceramic kiln (horno) on the left */}
+      <rect x="46" y="74" width="138" height="148" rx="12" fill="#475569" />
+      <rect x="58" y="88" width="114" height="84" rx="8" fill="#1E293B" />
+      {/* Warm kiln glow inside */}
+      <rect x="68" y="98" width="94" height="64" rx="5" fill="#F97316" />
+      <rect x="76" y="106" width="78" height="48" rx="4" fill="#FDBA74" />
+      {/* Kiln shelves & firing pots */}
+      <line x1="76" y1="132" x2="154" y2="132" stroke="#9A3412" strokeWidth="3" />
+      <ellipse cx="102" cy="122" rx="10" ry="9" fill="#C2410C" />
+      <ellipse cx="130" cy="121" rx="9" ry="10" fill="#EA580C" />
+      <rect x="92" y="138" width="22" height="14" rx="3" fill="#9A3412" />
+      <rect x="122" y="136" width="18" height="16" rx="4" fill="#C2410C" />
+      {/* Kiln control dials */}
+      <circle cx="82" cy="196" r="8" fill="#F59E0B" />
+      <circle cx="108" cy="196" r="8" fill="#38BDF8" />
+      <rect x="132" y="188" width="34" height="16" rx="4" fill="#0F172A" />
+
+      {/* Right side: sculpting table with clay & tools */}
+      <rect x="212" y="176" width="152" height="12" rx="4" fill="#B45309" />
+      <rect x="224" y="188" width="10" height="34" fill="#92400E" />
+      <rect x="342" y="188" width="10" height="34" fill="#92400E" />
+
+      {/* Cold clay sculpture & handmade cups */}
+      <path d="M236 176 C236 144 268 144 268 176 Z" fill="#D6D3D1" stroke="#78716C" strokeWidth="2.5" />
+      <ellipse cx="304" cy="154" rx="18" ry="22" fill="#0EA5E9" />
+      <rect x="294" y="126" width="20" height="12" rx="4" fill="#0284C7" />
+      <circle cx="342" cy="162" r="14" fill="#EA580C" />
+
+      {/* Bottom label */}
+      <rect x="116" y="246" width="168" height="26" rx="13" fill="#EA580C" />
+      <text x="200" y="263" textAnchor="middle" fill="#FFFFFF" fontSize="11.5" fontWeight="700" fontFamily="sans-serif">
+        ARCILLA Y HORNO
+      </text>
+    </>
+  );
+}
+
+/* 24. Universidad de Arte en Argentina — Sunlit celeste arches & open ceramic notebook */
+function ArgentinaUniversidadScene() {
+  return (
+    <>
+      <rect width="400" height="300" fill="#EFF6FF" />
+      <rect width="400" height="222" fill="#DBEAFE" />
+      {/* Warm Argentine Sol de Mayo */}
+      <circle cx="332" cy="60" r="26" fill="#F59E0B" />
+      <circle cx="332" cy="60" r="36" fill="#FDE047" opacity="0.45" />
+      {/* Soft clouds */}
+      <rect x="38" y="46" width="76" height="16" rx="8" fill="#FFFFFF" opacity="0.9" />
+
+      {/* Courtyard floor */}
+      <rect x="0" y="222" width="400" height="78" fill="#E0F2FE" />
+      <rect x="0" y="222" width="400" height="7" fill="#38BDF8" />
+
+      {/* Classical university facade */}
+      <rect x="74" y="106" width="252" height="116" rx="8" fill="#FFFFFF" />
+      <polygon points="64,108 200,56 336,108" fill="#0284C7" />
+      <polygon points="88,104 200,66 312,104" fill="#BAE6FD" />
+
+      {/* Columns & arches */}
+      <rect x="94" y="114" width="14" height="108" fill="#E2E8F0" />
+      <rect x="152" y="114" width="14" height="108" fill="#E2E8F0" />
+      <rect x="234" y="114" width="14" height="108" fill="#E2E8F0" />
+      <rect x="292" y="114" width="14" height="108" fill="#E2E8F0" />
+
+      {/* Central open archway with terracotta ceramic emblem */}
+      <path d="M176 222 L176 146 A24 24 0 0 1 224 146 L224 222 Z" fill="#1D4ED8" />
+      <ellipse cx="200" cy="184" rx="13" ry="17" fill="#F97316" />
+      <rect x="193" y="162" width="14" height="9" rx="3" fill="#EA580C" />
+
+      {/* Argentine flag stripe banner */}
+      <rect x="108" y="248" width="184" height="28" rx="14" fill="#0284C7" />
+      <text x="200" y="266" textAnchor="middle" fill="#FFFFFF" fontSize="11.5" fontWeight="700" fontFamily="sans-serif">
+        UNIVERSIDAD · ARGENTINA
+      </text>
+    </>
+  );
+}
+
+
+
 
