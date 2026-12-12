@@ -20,9 +20,7 @@ import {
 
 export default function App() {
   const [activeTrack, setActiveTrack] = useState<TrackId>('kirill-katia');
-  const [activeKirillBilleteId, setActiveKirillBilleteId] = useState<string>(
-    KIRILL_KATIA_BILLETES[0].id
-  );
+  const [kirillFilter, setKirillFilter] = useState<string>('all');
   const [aisunFilter, setAisunFilter] = useState<string>('all');
   const [progress, setProgress] = useState<BilleteProgress>(() => loadProgress());
 
@@ -43,9 +41,10 @@ export default function App() {
     return subscribeToVoices(refreshVoices);
   }, []);
 
-  const activeKirillBillete =
-    KIRILL_KATIA_BILLETES.find((b) => b.id === activeKirillBilleteId) ??
-    KIRILL_KATIA_BILLETES[0];
+  const visibleKirillBilletes =
+    kirillFilter === 'all'
+      ? KIRILL_KATIA_BILLETES
+      : KIRILL_KATIA_BILLETES.filter((b) => b.id === kirillFilter);
 
   const visibleAisunBilletes =
     aisunFilter === 'all'
@@ -101,7 +100,7 @@ export default function App() {
   const handleJumpToSection = (sectionSuffix: string) => {
     const targetBilleteId =
       activeTrack === 'kirill-katia'
-        ? activeKirillBillete.id
+        ? (visibleKirillBilletes[0] ?? KIRILL_KATIA_BILLETES[0]).id
         : activeTrack === 'tulya'
           ? TULYA_BILLETE.id
           : (visibleAisunBilletes[0] ?? AISUN_BILLETES[0]).id;
@@ -114,7 +113,7 @@ export default function App() {
 
   const footerLabel =
     activeTrack === 'kirill-katia'
-      ? activeKirillBillete.titleEs
+      ? `Для Кирилла и Кати · ${KIRILL_KATIA_BILLETES.length} билета`
       : activeTrack === 'tulya'
         ? TULYA_BILLETE.titleEs
         : `Для Айсун · ${AISUN_BILLETES.length} билетов`;
@@ -181,50 +180,75 @@ export default function App() {
 
       <main className="mx-auto w-full max-w-[1200px] flex-1 px-4 py-8 sm:px-6 md:py-10">
         {activeTrack === 'kirill-katia' ? (
-          <div className="space-y-6">
-            <div
-              role="tablist"
-              aria-label="Билеты для Кирилла и Кати"
-              className="flex flex-wrap items-center gap-2 rounded-2xl border border-sky-200/80 bg-white/95 p-2.5 shadow-xs"
-            >
-              {KIRILL_KATIA_BILLETES.map((b) => {
-                const isSelected = activeKirillBillete.id === b.id;
-                return (
-                  <button
-                    key={b.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => {
-                      stopSpeech();
-                      setActiveKirillBilleteId(b.id);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
-                      isSelected
-                        ? 'bg-blue-600 text-white shadow-xs'
-                        : 'text-slate-700 hover:bg-sky-50 hover:text-blue-900'
-                    }`}
-                  >
-                    {b.tabLabel}
-                  </button>
-                );
-              })}
+          <div className="space-y-10">
+            <div className="space-y-3">
+              <div
+                role="tablist"
+                aria-label="Билеты для Кирилла и Кати"
+                className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-sky-200/80 bg-white/95 p-3 shadow-xs"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={kirillFilter === 'all'}
+                  onClick={() => {
+                    stopSpeech();
+                    setKirillFilter('all');
+                  }}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                    kirillFilter === 'all'
+                      ? 'bg-blue-600 text-white shadow-xs'
+                      : 'bg-slate-50 text-slate-700 hover:bg-sky-50 hover:text-blue-900'
+                  }`}
+                >
+                  Все {KIRILL_KATIA_BILLETES.length} билета
+                </button>
+                {KIRILL_KATIA_BILLETES.map((b) => {
+                  const isSelected = kirillFilter === b.id;
+                  return (
+                    <button
+                      key={b.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      onClick={() => {
+                        stopSpeech();
+                        setKirillFilter(b.id);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                        isSelected
+                          ? 'bg-blue-600 text-white shadow-xs'
+                          : 'bg-slate-50 text-slate-700 hover:bg-sky-50 hover:text-blue-900'
+                      }`}
+                    >
+                      {b.tabLabel}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {audioControlsBar}
             </div>
 
-            {audioControlsBar}
-
-            <BilletePage
-              key={activeKirillBillete.id}
-              billete={activeKirillBillete}
-              masteredVocabIds={progress.masteredVocabIds}
-              vocabPosition="after-text"
-              speechRate={speechRate}
-              selectedVoiceURI={effectiveVoiceURI}
-              onToggleMastered={handleToggleMastered}
-              onRecordQuestionResult={handleRecordQuestionResult}
-              onResetQuestions={handleResetQuestions}
-            />
+            {visibleKirillBilletes.map((billete, idx) => (
+              <div
+                key={billete.id}
+                className={idx > 0 ? 'border-t-2 border-sky-200/80 pt-12' : ''}
+              >
+                <BilletePage
+                  billete={billete}
+                  masteredVocabIds={progress.masteredVocabIds}
+                  vocabPosition="after-text"
+                  showBilleteNumber
+                  speechRate={speechRate}
+                  selectedVoiceURI={effectiveVoiceURI}
+                  onToggleMastered={handleToggleMastered}
+                  onRecordQuestionResult={handleRecordQuestionResult}
+                  onResetQuestions={handleResetQuestions}
+                />
+              </div>
+            ))}
           </div>
         ) : activeTrack === 'tulya' ? (
           <div className="space-y-6">
