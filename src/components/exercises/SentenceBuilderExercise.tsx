@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Check, X, RotateCcw, ChevronLeft, ChevronRight, Volume2, Languages } from 'lucide-react';
 import type { SentenceBuildItem } from '../../data/billetes';
 import { speakSpanish } from '../../utils/speech';
+import { seededDerangement } from '../../utils/shuffle';
 
 interface SentenceBuilderExerciseProps {
   sectionId?: string;
@@ -13,25 +14,6 @@ interface Token {
   text: string;
 }
 
-function deterministicShuffle(chunks: string[], seed: number): Token[] {
-  const arr = chunks.map((text, idx) => ({ id: idx, text }));
-  let s = seed + 17;
-  for (let i = arr.length - 1; i > 0; i--) {
-    s = (s * 9301 + 49297) % 233280;
-    const j = s % (i + 1);
-    const temp = arr[i];
-    arr[i] = arr[j];
-    arr[j] = temp;
-  }
-  const isSame = arr.every((t, idx) => t.text === chunks[idx]);
-  if (isSame && arr.length > 1) {
-    const first = arr[0];
-    arr[0] = arr[arr.length - 1];
-    arr[arr.length - 1] = first;
-  }
-  return arr;
-}
-
 export function SentenceBuilderExercise({
   sectionId = 'ex-sentences',
   items,
@@ -41,12 +23,20 @@ export function SentenceBuilderExercise({
   const [checked, setChecked] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
   const [showTranslation, setShowTranslation] = useState(false);
+  const [shuffleSalt] = useState(() => Math.floor(Math.random() * 100000));
 
   const item = items[currentIndex] ?? items[0];
 
   const pool = useMemo(
-    () => (item ? deterministicShuffle(item.chunks, currentIndex * 31 + 7) : []),
-    [item, currentIndex]
+    () =>
+      item
+        ? seededDerangement(
+            item.chunks.map((text, idx) => ({ id: idx, text })),
+            `${sectionId}:${item.id}:${currentIndex}`,
+            shuffleSalt
+          )
+        : [],
+    [item, currentIndex, sectionId, shuffleSalt]
   );
 
   const tokenById = useMemo(() => {

@@ -2,29 +2,11 @@ import { useMemo, useState } from 'react';
 import { Check, X, RotateCcw, ChevronLeft, ChevronRight, Volume2 } from 'lucide-react';
 import type { MatchingPair, MatchingRound } from '../../data/billetes';
 import { speakSpanish } from '../../utils/speech';
+import { seededDerangement } from '../../utils/shuffle';
 
 interface MatchingExerciseProps {
   sectionId?: string;
   rounds: MatchingRound[];
-}
-
-function shuffleWithSeed<T>(items: T[], seed: number): T[] {
-  const arr = [...items];
-  let s = seed + 41;
-  for (let i = arr.length - 1; i > 0; i--) {
-    s = (s * 9301 + 49297) % 233280;
-    const j = s % (i + 1);
-    const tmp = arr[i];
-    arr[i] = arr[j];
-    arr[j] = tmp;
-  }
-  const sameOrder = arr.length > 1 && arr.every((el, idx) => el === items[idx]);
-  if (sameOrder) {
-    const first = arr[0];
-    arr[0] = arr[arr.length - 1];
-    arr[arr.length - 1] = first;
-  }
-  return arr;
 }
 
 export function MatchingExercise({
@@ -36,13 +18,14 @@ export function MatchingExercise({
   const [selectedRight, setSelectedRight] = useState<string | null>(null);
   const [matchedIds, setMatchedIds] = useState<Set<string>>(new Set());
   const [mismatchPair, setMismatchPair] = useState<{ left: string; right: string } | null>(null);
+  const [shuffleSalt] = useState(() => Math.floor(Math.random() * 100000));
 
   const page = rounds[pageIdx] ?? rounds[0];
 
   const leftItems = page?.pairs ?? [];
   const rightItems = useMemo(
-    () => (page ? shuffleWithSeed(page.pairs, pageIdx * 29 + 11) : []),
-    [page, pageIdx]
+    () => (page ? seededDerangement(page.pairs, `${sectionId}:${page.id}:${pageIdx}`, shuffleSalt) : []),
+    [page, pageIdx, sectionId, shuffleSalt]
   );
 
   if (!page) return null;

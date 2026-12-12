@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Check,
   X,
@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { SPANISH_ACCENTS, type FillBlankItem } from '../../data/billetes';
 import { normalizeSpanish, speakSpanish } from '../../utils/speech';
+import { shuffleChoiceOptionsSequence } from '../../utils/shuffle';
 
 interface FillBlankExerciseProps {
   sectionId?: string;
@@ -28,10 +29,29 @@ export function FillBlankExercise({
   const [isCorrect, setIsCorrect] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [showTranslation, setShowTranslation] = useState(false);
+  const [shuffleSalt] = useState(() => Math.floor(Math.random() * 100000));
+
+  const shuffledOptionsList = useMemo(
+    () =>
+      shuffleChoiceOptionsSequence(
+        items.map((it) => ({
+          key: `${sectionId}:${it.id}`,
+          options: it.options,
+          correctIndex: it.options.findIndex(
+            (opt) => normalizeSpanish(opt) === normalizeSpanish(it.answer)
+          ),
+        })),
+        shuffleSalt
+      ),
+    [items, sectionId, shuffleSalt]
+  );
 
   if (items.length === 0) return null;
 
   const item = items[currentIndex] ?? items[0];
+  const currentOptions =
+    shuffledOptionsList[currentIndex] ??
+    item.options.map((value, originalIdx) => ({ value, originalIdx }));
   const fullSentence = `${item.before}${item.answer}${item.after}`;
 
   const verifyAnswer = (candidate: string) => {
@@ -160,7 +180,7 @@ export function FillBlankExercise({
 
         {mode === 'bank' ? (
           <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {item.options.map((option) => {
+            {currentOptions.map(({ value: option }) => {
               const isSelected = inputValue === option;
               const isTarget = normalizeSpanish(option) === normalizeSpanish(item.answer);
 

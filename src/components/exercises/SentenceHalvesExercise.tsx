@@ -2,29 +2,11 @@ import { useMemo, useState } from 'react';
 import { Check, X, RotateCcw, ChevronLeft, ChevronRight, Volume2, Languages } from 'lucide-react';
 import type { SentenceHalvesRound } from '../../data/billetes';
 import { speakSpanish } from '../../utils/speech';
+import { seededDerangement } from '../../utils/shuffle';
 
 interface SentenceHalvesExerciseProps {
   sectionId?: string;
   rounds: SentenceHalvesRound[];
-}
-
-function shuffleWithSeed<T>(items: T[], seed: number): T[] {
-  const arr = [...items];
-  let s = seed + 53;
-  for (let i = arr.length - 1; i > 0; i--) {
-    s = (s * 9301 + 49297) % 233280;
-    const j = s % (i + 1);
-    const tmp = arr[i];
-    arr[i] = arr[j];
-    arr[j] = tmp;
-  }
-  const sameOrder = arr.length > 1 && arr.every((el, idx) => el === items[idx]);
-  if (sameOrder) {
-    const first = arr[0];
-    arr[0] = arr[arr.length - 1];
-    arr[arr.length - 1] = first;
-  }
-  return arr;
 }
 
 export function SentenceHalvesExercise({
@@ -37,14 +19,15 @@ export function SentenceHalvesExercise({
   const [matchedIds, setMatchedIds] = useState<Set<string>>(new Set());
   const [mismatchPair, setMismatchPair] = useState<{ left: string; right: string } | null>(null);
   const [showTranslation, setShowTranslation] = useState(false);
+  const [shuffleSalt] = useState(() => Math.floor(Math.random() * 100000));
 
   const page = rounds[pageIdx] ?? rounds[0];
 
-  // Keep beginnings strictly in text sentence order; shuffle only endings
+  // Keep beginnings strictly in text sentence order; shuffle only endings without fixed points
   const leftItems = page?.pairs ?? [];
   const rightItems = useMemo(
-    () => (page ? shuffleWithSeed(page.pairs, pageIdx * 37 + 19) : []),
-    [page, pageIdx]
+    () => (page ? seededDerangement(page.pairs, `${sectionId}:${page.id}:${pageIdx}`, shuffleSalt) : []),
+    [page, pageIdx, sectionId, shuffleSalt]
   );
 
   if (!page) return null;

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Check, X, Volume2, RotateCcw, Languages } from 'lucide-react';
 import {
   type ComprehensionQuestion,
@@ -6,6 +6,7 @@ import {
   type TrueFalseQuestion,
 } from '../data/billetes';
 import { speakSpanish } from '../utils/speech';
+import { shuffleChoiceOptionsSequence } from '../utils/shuffle';
 
 interface QuestionsSectionProps {
   sectionId?: string;
@@ -32,6 +33,26 @@ export function QuestionsSection({
 
   const [choiceAnswers, setChoiceAnswers] = useState<Record<string, number>>({});
   const [tfAnswers, setTfAnswers] = useState<Record<string, boolean>>({});
+  const [shuffleSalt] = useState(() => Math.floor(Math.random() * 100000));
+
+  const shuffledChoiceOptions = useMemo(() => {
+    const choiceQuestions = questions.filter(
+      (q): q is MultipleChoiceQuestion => q.type === 'choice'
+    );
+    const sequences = shuffleChoiceOptionsSequence(
+      choiceQuestions.map((q) => ({
+        key: `${sectionId}:${q.id}`,
+        options: q.options,
+        correctIndex: q.correctIndex,
+      })),
+      shuffleSalt
+    );
+    const map: Record<string, Array<{ value: string; originalIdx: number }>> = {};
+    choiceQuestions.forEach((q, idx) => {
+      map[q.id] = sequences[idx];
+    });
+    return map;
+  }, [questions, sectionId, shuffleSalt]);
 
   if (questions.length === 0) return null;
 
@@ -106,7 +127,10 @@ export function QuestionsSection({
           </div>
 
           <div className="grid grid-cols-1 gap-2">
-            {q.options.map((opt, optIdx) => {
+            {(
+              shuffledChoiceOptions[q.id] ??
+              q.options.map((value, originalIdx) => ({ value, originalIdx }))
+            ).map(({ value: opt, originalIdx: optIdx }) => {
               const isSelected = selected === optIdx;
               const isRight = optIdx === q.correctIndex;
 
@@ -124,7 +148,7 @@ export function QuestionsSection({
 
               return (
                 <button
-                  key={opt}
+                  key={`${q.id}-${optIdx}`}
                   type="button"
                   disabled={answered}
                   onClick={() => handleSelectChoice(q, optIdx)}
