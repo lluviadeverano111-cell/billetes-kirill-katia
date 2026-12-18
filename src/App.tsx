@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { RotateCcw, Sun } from 'lucide-react';
 import { Header, type TrackId } from './components/Header';
 import { BilletePage, RECORDED_VOICE_URI } from './components/BilletePage';
+import { ReferirovaniePage } from './components/ReferirovaniePage';
+import { PerifrasisPage } from './components/PerifrasisPage';
+import { SubjuntivoTrainerPage } from './components/subjuntivo/SubjuntivoTrainerPage';
 import { KIRILL_KATIA_BILLETES } from './data/kirillKatiaBilletes';
 import { AISUN_BILLETES } from './data/aisunBilletes';
 import { TULYA_BILLETE } from './data/tulyaBillete';
@@ -21,7 +24,7 @@ import {
 export default function App() {
   const [activeTrack, setActiveTrack] = useState<TrackId>('kirill-katia');
   const [kirillFilter, setKirillFilter] = useState<string>('all');
-  const [aisunFilter, setAisunFilter] = useState<string>('all');
+  const [aisunFilter, setAisunFilter] = useState<string>('referirovanie');
   const [progress, setProgress] = useState<BilleteProgress>(() => loadProgress());
 
   // Single global speech rate & voice controls shared across all billetes
@@ -51,7 +54,14 @@ export default function App() {
       ? AISUN_BILLETES
       : AISUN_BILLETES.filter((b) => b.id === aisunFilter);
 
-  const trackHasRecordedAudio = activeTrack === 'aisun';
+  const isAisunReferirovanie = activeTrack === 'aisun' && aisunFilter === 'referirovanie';
+  const isAisunSubjuntivo = activeTrack === 'aisun' && aisunFilter === 'subjuntivo';
+  const isAisunPerifrasis = activeTrack === 'aisun' && aisunFilter === 'perifrasis';
+  const trackHasRecordedAudio =
+    activeTrack === 'aisun' &&
+    !isAisunReferirovanie &&
+    !isAisunSubjuntivo &&
+    !isAisunPerifrasis;
   const effectiveVoiceURI =
     selectedVoiceURI === RECORDED_VOICE_URI && trackHasRecordedAudio
       ? RECORDED_VOICE_URI
@@ -60,6 +70,8 @@ export default function App() {
         : trackHasRecordedAudio
           ? RECORDED_VOICE_URI
           : (spanishVoices[0]?.voiceURI ?? '');
+  const browserVoiceURI =
+    effectiveVoiceURI && effectiveVoiceURI !== RECORDED_VOICE_URI ? effectiveVoiceURI : undefined;
 
   const handleSelectTrack = (track: TrackId) => {
     stopSpeech();
@@ -113,10 +125,16 @@ export default function App() {
 
   const footerLabel =
     activeTrack === 'kirill-katia'
-      ? `Для Кирилла и Кати · ${KIRILL_KATIA_BILLETES.length} билета`
+      ? `Для Кирилла и Кати · ${KIRILL_KATIA_BILLETES.length} билетов`
       : activeTrack === 'tulya'
         ? TULYA_BILLETE.titleEs
-        : `Для Айсун · ${AISUN_BILLETES.length} билетов`;
+        : isAisunReferirovanie
+          ? 'Для Айсун · Реферирование (B1)'
+          : isAisunSubjuntivo
+            ? 'Для Айсун · Subjuntivo (тренажёр)'
+            : isAisunPerifrasis
+              ? 'Для Айсун · Начала фраз (перифразы)'
+              : `Для Айсун · ${AISUN_BILLETES.length} билетов`;
 
   const audioControlsBar = (
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sky-200/70 bg-white/90 px-4 py-2.5 shadow-xs">
@@ -201,7 +219,7 @@ export default function App() {
                       : 'bg-slate-50 text-slate-700 hover:bg-sky-50 hover:text-blue-900'
                   }`}
                 >
-                  Все {KIRILL_KATIA_BILLETES.length} билета
+                  Все {KIRILL_KATIA_BILLETES.length} билетов
                 </button>
                 {KIRILL_KATIA_BILLETES.map((b) => {
                   const isSelected = kirillFilter === b.id;
@@ -269,7 +287,60 @@ export default function App() {
         ) : (
           <div className="space-y-10">
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-sky-200/80 bg-white/95 p-3 shadow-xs">
+              <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-sky-200/80 bg-white/95 p-3 shadow-xs">
+                <button
+                  type="button"
+                  onClick={() => {
+                    stopSpeech();
+                    setAisunFilter('referirovanie');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className={`rounded-xl px-4 py-2 text-sm sm:text-base font-bold tracking-tight transition-colors whitespace-nowrap shrink-0 ${
+                    aisunFilter === 'referirovanie'
+                      ? 'bg-teal-600 text-white shadow-xs'
+                      : 'border border-teal-200 bg-teal-50/80 text-teal-950 hover:bg-teal-100'
+                  }`}
+                >
+                  Реферирование · B1
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    stopSpeech();
+                    setAisunFilter('subjuntivo');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className={`rounded-xl px-4 py-2 text-sm sm:text-base font-bold tracking-tight transition-colors whitespace-nowrap shrink-0 ${
+                    aisunFilter === 'subjuntivo'
+                      ? 'bg-indigo-600 text-white shadow-xs'
+                      : 'border border-indigo-200 bg-indigo-50/80 text-indigo-950 hover:bg-indigo-100'
+                  }`}
+                >
+                  Subjuntivo · найти в тексте
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    stopSpeech();
+                    setAisunFilter('perifrasis');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className={`rounded-xl px-4 py-2 text-sm sm:text-base font-bold tracking-tight transition-colors whitespace-nowrap shrink-0 ${
+                    aisunFilter === 'perifrasis'
+                      ? 'bg-amber-600 text-white shadow-xs'
+                      : 'border border-amber-200 bg-amber-50/80 text-amber-950 hover:bg-amber-100'
+                  }`}
+                >
+                  Начала фраз · перифразы
+                </button>
+
+                <span
+                  aria-hidden="true"
+                  className="hidden h-6 w-px bg-sky-200/90 sm:inline-block"
+                />
+
                 <button
                   type="button"
                   onClick={() => {
@@ -310,24 +381,41 @@ export default function App() {
               {audioControlsBar}
             </div>
 
-            {visibleAisunBilletes.map((billete, idx) => (
-              <div
-                key={billete.id}
-                className={idx > 0 ? 'border-t-2 border-sky-200/80 pt-12' : ''}
-              >
-                <BilletePage
-                  billete={billete}
-                  masteredVocabIds={progress.masteredVocabIds}
-                  vocabPosition="end"
-                  showBilleteNumber
-                  speechRate={speechRate}
-                  selectedVoiceURI={effectiveVoiceURI}
-                  onToggleMastered={handleToggleMastered}
-                  onRecordQuestionResult={handleRecordQuestionResult}
-                  onResetQuestions={handleResetQuestions}
-                />
-              </div>
-            ))}
+            {isAisunReferirovanie ? (
+              <ReferirovaniePage
+                speechRate={speechRate}
+                selectedVoiceURI={browserVoiceURI}
+              />
+            ) : isAisunSubjuntivo ? (
+              <SubjuntivoTrainerPage
+                speechRate={speechRate}
+                selectedVoiceURI={browserVoiceURI}
+              />
+            ) : isAisunPerifrasis ? (
+              <PerifrasisPage
+                speechRate={speechRate}
+                selectedVoiceURI={browserVoiceURI}
+              />
+            ) : (
+              visibleAisunBilletes.map((billete, idx) => (
+                <div
+                  key={billete.id}
+                  className={idx > 0 ? 'border-t-2 border-sky-200/80 pt-12' : ''}
+                >
+                  <BilletePage
+                    billete={billete}
+                    masteredVocabIds={progress.masteredVocabIds}
+                    vocabPosition="end"
+                    showBilleteNumber
+                    speechRate={speechRate}
+                    selectedVoiceURI={effectiveVoiceURI}
+                    onToggleMastered={handleToggleMastered}
+                    onRecordQuestionResult={handleRecordQuestionResult}
+                    onResetQuestions={handleResetQuestions}
+                  />
+                </div>
+              ))
+            )}
           </div>
         )}
       </main>
